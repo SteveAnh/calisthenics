@@ -182,6 +182,7 @@ textarea{min-height:110px;font:12px ui-monospace,monospace}
 .hist li b{font-family:Oswald;min-width:28px;color:var(--khaki)}
 .spark{width:100%;height:60px;display:block}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--sb));background:var(--sand);color:#151a10;font-weight:800;padding:10px 16px;border-radius:12px;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.phs{position:relative;width:100%;height:100%;background:#45473f;overflow:hidden}.phs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}.phs img.on{opacity:1}
 .hlm{animation:hlp 1.6s ease-in-out infinite}@keyframes hlp{0%,100%{opacity:.45}50%{opacity:.9}}
 .ob{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
 </style>
@@ -520,6 +521,20 @@ let _lastT=0;
 function loop(ts){if(ts-_lastT>32){_lastT=ts;active.forEach(F=>draw(F,poseAt(F.ex,ts-F.t0)))}requestAnimationFrame(loop)}
 
 ['tablerow','tablerow2'].forEach(id=>{const e=EX.find(x=>x.id===id);if(e)e.flip=1});
+/* ===== PHOTO FRAMES (Gemini) ===== */
+const PHOTOS={"pushup": ["pushup-A.webp", "pushup-B.webp"], "squat": ["squat-A.webp", "squat-B.webp"], "doorrow": ["doorrow-A.webp", "doorrow-B.webp"], "plank": ["plank-A.webp"], "dips": ["dips-A.webp", "dips-B.webp"], "bridge": ["bridge-A.webp", "bridge-B.webp"], "stepjack": ["stepjack-A.webp", "stepjack-B.webp"], "march": ["march-A.webp", "march-B.webp"], "burpee": ["burpee-A.webp", "burpee-B.webp", "burpee-C.webp"], "calf": ["calf-A.webp", "calf-B.webp"], "superman": ["superman-A.webp", "superman-B.webp"], "pulldown": ["pulldown-A.webp", "pulldown-B.webp"], "towelcurl": ["towelcurl-A.webp", "towelcurl-B.webp"], "flutter": ["flutter-A.webp", "flutter-B.webp"], "crunch": ["crunch-A.webp", "crunch-B.webp"], "shouldertap": ["shouldertap-A.webp", "shouldertap-B.webp"], "incline": ["incline-A.webp", "incline-B.webp"], "kneelpush": ["kneelpush-A.webp", "kneelpush-B.webp"], "diamond": ["diamond-A.webp", "diamond-B.webp"], "lunge": ["lunge-A.webp", "lunge-B.webp"], "bulgarian": ["bulgarian-A.webp", "bulgarian-B.webp"], "wallsit": ["wallsit-A.webp", "wallsit-B.webp"], "inchworm": ["inchworm-A.webp", "inchworm-B.webp", "inchworm-C.webp"], "rocking": ["rocking-A.webp", "rocking-B.webp", "rocking-C.webp"], "wallpush": ["wallpush-A.webp", "wallpush-B.webp"], "decline": ["decline-A.webp", "decline-B.webp"], "boxsquat": ["boxsquat-A.webp", "boxsquat-B.webp"], "kneeplank": ["kneeplank-A.webp"], "pike": ["pike-A.webp", "pike-B.webp"], "mountain": ["mountain-A.webp", "mountain-B.webp"], "hollow": ["hollow-A.webp", "hollow-B.webp"], "pseudo": ["pseudo-A.webp", "pseudo-B.webp"]};
+const _buildFigDraw=buildFig;
+function usePhoto(e){return (ST&&ST.art!=='draw')&&PHOTOS[e.id]}
+buildFig=function(e,box){if(!usePhoto(e))return _buildFigDraw(e,box);
+ const d=document.createElement('div');d.className='phs';const fr=PHOTOS[e.id];
+ d.innerHTML=fr.map((f,i)=>`<img src="img/${f}" alt="${esc(e.vn)} ${'ABC'[i]}" ${i?'loading="lazy"':''} class="${i?'':'on'}" decoding="async">`).join('');
+ box.appendChild(d);const imgs=[...d.querySelectorAll('img')];const seq=fr.length===3?[0,1,2,1]:fr.length===2?[0,1]:[0];
+ return{ex:e,ph:imgs,seq,cur:0,t0:performance.now()}};
+const _drawSvg=draw;
+draw=function(F,P){if(F.ph){const i=F.ex._P.indexOf(P);if(i>=0)phSet(F,Math.min(i,F.ph.length-1));return}_drawSvg(F,P)};
+function phSet(F,i){if(F.cur===i)return;F.ph[F.cur].classList.remove('on');F.ph[i].classList.add('on');F.cur=i}
+loop=function(ts){if(ts-_lastT>32){_lastT=ts;active.forEach(F=>{if(F.ph){if(F.seq.length>1){const k=Math.floor((ts-F.t0)/1150)%F.seq.length;phSet(F,F.seq[k])}}else draw(F,poseAt(F.ex,ts-F.t0))})}requestAnimationFrame(loop)};
+
 const BYID={};EX.forEach(e=>{BYID[e.id]=e;prep(e)});
 
 /* ===== PROGRAM DESIGN ===== */
@@ -751,6 +766,7 @@ function vSet(){const V=$('#view');
  <div class="card"><div class="lbl">Lịch</div>
   <div class="toggle"><span>Số buổi mỗi tuần</span><select id="smode" style="width:auto"><option value="full" ${ST.mode!=='busy'?'selected':''}>6 buổi</option><option value="busy" ${ST.mode==='busy'?'selected':''}>3 buổi</option></select></div>
   <label class="field" style="margin-top:10px">Ngày bắt đầu tuần 1<input type="date" id="sstart" value="${ST.start||''}"></label>
+  <div class="toggle"><span>Hình minh họa<br><small class="muted">Ảnh thật (Gemini) hoặc hình vẽ</small></span><select id="sart" style="width:auto"><option value="photo" ${ST.art!=='draw'?'selected':''}>Ảnh thật</option><option value="draw" ${ST.art==='draw'?'selected':''}>Hình vẽ</option></select></div>
   <div class="toggle"><span>Âm thanh bíp</span><input type="checkbox" id="ssound" ${ST.sound!==0?'checked':''}></div>
   <div class="toggle" style="border:0"><span>Chế độ thận trọng<br><small class="muted">Bỏ bài bật nhảy, cardio nhẹ hơn</small></span><input type="checkbox" id="scaut" ${ST.caution?'checked':''}></div></div>
  <div class="card"><div class="lbl">Chỉnh bậc bằng tay</div>${BR_ORDER.map(br=>`<div class="toggle"><span>${LAD[br].ic} ${LAD[br].n}</span><select data-lv="${br}" style="width:auto;max-width:58%">${LAD[br].steps.map((s,i)=>`<option value="${i}" ${stepOf(br).i===i?'selected':''}>${i+1}. ${esc(exName(s))}</option>`).join('')}</select></div>`).join('')}</div>
@@ -760,9 +776,10 @@ function vSet(){const V=$('#view');
  <div class="card"><div class="lbl">An toàn</div><ul style="margin:0;padding-left:18px;font-size:13.5px"><li>Dừng ngay nếu đau ngực, chóng mặt, khó thở bất thường, tim đập loạn.</li><li>Đau nhói ở khớp (khác mỏi cơ) → bỏ bài đó, lùi bậc.</li><li>Tuổi 40+: nên đo huyết áp trước khi tập buổi C cường độ cao.</li><li>App là công cụ hỗ trợ, không thay thế tư vấn y tế.</li></ul></div>
  <div class="card"><div class="lbl">Cài lên màn hình chính</div><p style="margin:0;font-size:13.5px">Trên iPhone: mở trang này bằng Safari → nút Chia sẻ → <b>Thêm vào MH chính</b>.</p></div>
  <button class="btn ghost big" id="reset" style="margin-top:12px;color:var(--danger)">Xóa toàn bộ dữ liệu</button>
- <p class="muted" style="text-align:center;font-size:12px">Calisthenics Quân Đội · Tác giả: Steve Anh</p><div style="height:10px"></div>`;
+ <p class="muted" style="text-align:center;font-size:12px">Calisthenics Quân Đội · Tác giả: Steve Anh<br>Ảnh minh họa tạo bằng Google Gemini</p><div style="height:10px"></div>`;
  $('#smode').onchange=e=>{ST.mode=e.target.value;save();toast('Đã đổi lịch')};
  $('#sstart').onchange=e=>{ST.start=e.target.value;save();toast('Đã đổi ngày bắt đầu')};
+ $('#sart').onchange=e=>{ST.art=e.target.value;save();toast('Đã đổi kiểu hình')};
  $('#ssound').onchange=e=>{ST.sound=e.target.checked?1:0;save()};
  $('#scaut').onchange=e=>{ST.caution=e.target.checked?1:0;save()};
  V.querySelectorAll('[data-lv]').forEach(s=>s.onchange=()=>{ST.lv=ST.lv||{};ST.lv[s.dataset.lv]={i:+s.value,h:0,m:0};save();toast('Đã chỉnh bậc')});
