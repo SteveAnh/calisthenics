@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#10140d">
+<title>Calisthenics Quân Đội</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-title" content="Calisthenics QĐ">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e120b;--bg2:#141a10;--panel:#1b2216;--panel2:#232c1c;--line:#323f29;--olive:#5b6b3a;--olive2:#7d8f4e;--khaki:#d6c58f;--sand:#efe6c8;--text:#e9e6d8;--muted:#a3a18b;--hot:#ff6b3d;--gold:#e9b949;--ok:#9bd16a;--warn:#ffcc4d;--danger:#ff5a5a;--r:16px;
+ --st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Be Vietnam Pro",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+body{padding-top:var(--st);padding-bottom:calc(74px + var(--sb))}
+h1,h2,h3,h4{font-family:Oswald,"Be Vietnam Pro",sans-serif;margin:0;line-height:1.15;letter-spacing:.02em}
+button{font:inherit;cursor:pointer;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+.muted{color:var(--muted)}
+.hide{display:none!important}
+.row{display:flex;gap:10px;align-items:center}
+.sp{flex:1}
+/* top bar */
+.top{position:sticky;top:0;z-index:30;background:rgba(14,18,11,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:10px;height:54px}
+.logo{font:700 18px Oswald;letter-spacing:.06em;color:var(--khaki)}
+.logo b{color:var(--gold)}
+.rankchip{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:5px 10px 5px 6px;font-size:12.5px;font-weight:700}
+.rankchip .ins{width:22px;height:22px;border-radius:50%;background:var(--olive);display:grid;place-items:center;font-size:11px;color:var(--sand)}
+.streak{font-weight:800;color:var(--gold);font-size:13px;display:flex;gap:4px;align-items:center}
+/* bottom nav */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(16,20,13,.97);border-top:1px solid var(--line);padding-bottom:var(--sb)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(5,1fr);height:64px}
+nav.tabs button{background:none;border:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:600;color:var(--muted)}
+nav.tabs button i{font-style:normal;font-size:21px;line-height:1;filter:grayscale(1) opacity(.7)}
+nav.tabs button.on{color:var(--khaki)}
+nav.tabs button.on i{filter:none}
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.card+.card{margin-top:12px}
+.lbl{font:700 11.5px Oswald;letter-spacing:.14em;color:var(--hot);text-transform:uppercase;margin-bottom:4px}
+.h2{font:700 24px Oswald;text-transform:uppercase;color:var(--sand)}
+.sec{padding:16px 0}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--panel2);border:1px solid var(--line);margin:2px 4px 2px 0}
+.pill.hot{background:rgba(255,107,61,.14);border-color:rgba(255,107,61,.45);color:#ffc2ad}
+.pill.gold{background:rgba(233,185,73,.14);border-color:rgba(233,185,73,.5);color:#f6dc9c}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 18px;font-weight:800;background:var(--olive);color:var(--sand);font-size:15px}
+.btn:active{transform:scale(.98)}
+.btn.big{width:100%;padding:17px;font-size:17px;letter-spacing:.02em}
+.btn.hot{background:var(--hot);color:#1d0f05}
+.btn.gold{background:var(--gold);color:#1d1505}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn.sm{padding:8px 12px;font-size:13px;border-radius:10px}
+.callout{border-left:4px solid var(--warn);background:rgba(255,204,77,.07);padding:11px 13px;border-radius:0 12px 12px 0;font-size:13.5px}
+.callout.ok{border-color:var(--ok);background:rgba(155,209,106,.07)}
+.callout.hot{border-color:var(--hot);background:rgba(255,107,61,.08)}
+/* hero mission */
+.mission{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--olive);padding:18px;background:
+ radial-gradient(60px 40px at 85% 20%,#2a3420 60%,transparent 61%),radial-gradient(90px 50px at 70% 90%,#222b19 60%,transparent 61%),radial-gradient(70px 50px at 15% 85%,#283220 60%,transparent 61%),linear-gradient(150deg,#1d2616,#12170e)}
+.mission .tag{font:700 12px Oswald;letter-spacing:.2em;color:var(--gold)}
+.mission h2{font-size:30px;text-transform:uppercase;color:var(--sand);margin:6px 0 2px}
+.mission .meta{color:var(--muted);font-size:13px}
+.exlist{list-style:none;margin:14px 0;padding:0}
+.exlist li{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px dashed rgba(50,63,41,.8)}
+.exlist li:last-child{border:0}
+.exlist .mini{width:44px;height:30px;border-radius:6px;background:#141a10;overflow:hidden}
+.exlist .mini svg{width:100%;height:100%;display:block}
+.exlist .nm{font-weight:700;font-size:14px;line-height:1.3}
+.exlist .nm small{display:block;font-weight:500;color:var(--muted);font-size:11.5px}
+.exlist .sr{text-align:right;font:700 15px Oswald;color:var(--sand);white-space:nowrap}
+.exlist .sr small{display:block;font:500 11px "Be Vietnam Pro";color:var(--muted)}
+.weekstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-top:12px}
+.wd{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:7px 2px;text-align:center}
+.wd b{display:block;font:700 12px Oswald;color:var(--muted)}
+.wd span{display:block;font:700 15px Oswald;margin-top:2px}
+.wd.A span{color:var(--hot)}.wd.B span{color:#7fc4ff}.wd.C span{color:var(--gold)}.wd.R span{color:var(--muted)}
+.wd.done{background:rgba(125,143,78,.35);border-color:var(--olive2)}
+.wd.done span::after{content:" ✓";color:var(--ok)}
+.wd.today{outline:2px solid var(--khaki)}
+.alt{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.stat b{display:block;font:700 24px Oswald;color:var(--khaki)}
+.stat span{font-size:11.5px;color:var(--muted)}
+/* ladders */
+.br{margin-bottom:14px}
+.br header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.br header .ic{width:38px;height:38px;border-radius:12px;background:var(--olive);display:grid;place-items:center;font-size:20px}
+.br header h3{font-size:19px;text-transform:uppercase;color:var(--sand)}
+.br header small{display:block;color:var(--muted);font-size:12px;font-family:"Be Vietnam Pro"}
+.steps{list-style:none;margin:0;padding:0 0 0 18px;border-left:2px solid var(--line);margin-left:18px}
+.steps li{position:relative;padding:7px 0 7px 14px}
+.steps li::before{content:"";position:absolute;left:-26px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--line)}
+.steps li.done::before{background:var(--olive2);border-color:var(--olive2)}
+.steps li.cur::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 0 4px rgba(233,185,73,.25)}
+.steps li button{background:none;border:0;padding:0;text-align:left;font-weight:700;font-size:14px}
+.steps li.lock button{color:var(--muted);font-weight:500}
+.steps li small{display:block;color:var(--muted);font-size:12px}
+.prog2{display:flex;gap:4px;margin-top:4px}
+.prog2 i{width:26px;height:6px;border-radius:9px;background:var(--line)}
+.prog2 i.on{background:var(--gold)}
+/* library */
+.search{display:flex;gap:8px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search input{flex:1;background:transparent;border:0;color:var(--text);font:inherit;padding:11px 0;outline:none;min-width:0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{white-space:nowrap;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.chip.on{background:var(--olive);border-color:var(--olive2);color:var(--sand)}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-align:left;padding:0}
+.tile .fig{aspect-ratio:200/122;background:linear-gradient(180deg,#1a2215,#141a10)}
+.tile .fig svg{width:100%;height:100%;display:block}
+.tile .t{padding:8px 10px 10px;font-weight:700;font-size:13px;line-height:1.3}
+.tile .t small{display:block;color:var(--muted);font-weight:500;font-size:11px}
+/* sheet (exercise detail) */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.sheet .in{background:var(--bg2);border:1px solid var(--line);border-radius:22px 22px 0 0;width:100%;max-width:720px;max-height:88vh;overflow:auto;padding-bottom:calc(20px + var(--sb))}
+.sheet .fig{aspect-ratio:200/122;background:linear-gradient(180deg,#1a2215,#141a10);border-radius:22px 22px 0 0}
+.sheet .fig svg{width:100%;height:100%;display:block}
+.sheet .body{padding:14px 18px;display:flex;flex-direction:column;gap:10px}
+.sheet ol{margin:0;padding-left:20px}.sheet ol li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.two>div{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px}
+.x{position:sticky;top:0;float:right;margin:10px 10px -46px 0;z-index:2;background:rgba(0,0,0,.55);border:0;border-radius:50%;width:36px;height:36px;font-size:18px;color:#fff}
+/* player */
+#player{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column;padding-top:var(--st);padding-bottom:var(--sb)}
+.pl-top{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line)}
+.pl-top .ttl{font:700 15px Oswald;letter-spacing:.06em;text-transform:uppercase;color:var(--khaki)}
+.pl-bar{height:4px;background:var(--panel2)}
+.pl-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--olive2),var(--gold));width:0;transition:width .3s}
+.pl-main{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:12px;max-width:720px;width:100%;margin:0 auto}
+.pl-fig{border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#1a2215,#141a10);border:1px solid var(--line);aspect-ratio:200/122}
+.pl-fig svg{width:100%;height:100%;display:block}
+.pl-name{font:700 26px Oswald;text-transform:uppercase;color:var(--sand)}
+.pl-sub{color:var(--muted);font-size:13px}
+.setdots{display:flex;gap:6px}
+.setdots i{flex:1;height:8px;border-radius:9px;background:var(--panel2)}
+.setdots i.done{background:var(--olive2)}.setdots i.cur{background:var(--gold)}
+.target{display:flex;align-items:baseline;gap:8px;justify-content:center}
+.target b{font:700 64px/1 Oswald;color:var(--sand)}
+.target span{color:var(--muted);font-weight:600}
+.stepper{display:grid;grid-template-columns:64px 1fr 64px;gap:10px;align-items:center}
+.stepper button{height:64px;border-radius:16px;border:1px solid var(--line);background:var(--panel);font:700 30px Oswald}
+.stepper .v{text-align:center;font:700 54px/1 Oswald;color:var(--gold)}
+.stepper .v small{display:block;font:600 12px "Be Vietnam Pro";color:var(--muted);margin-top:4px}
+.clock{font:700 clamp(84px,26vw,150px)/1 Oswald;text-align:center;color:var(--ok)}
+.clock.work{color:var(--hot)}
+.cues{font-size:13.5px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.cues summary{font-weight:700;cursor:pointer}
+.cues ol{margin:6px 0 0;padding-left:20px}
+.pl-foot{padding:12px 14px calc(12px + var(--sb));border-top:1px solid var(--line);display:flex;gap:10px;max-width:720px;width:100%;margin:0 auto}
+.pl-foot .btn{flex:1}
+.wlist{list-style:none;padding:0;margin:0}
+.wlist li{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.wlist li b{min-width:54px;font-family:Oswald;color:var(--khaki)}
+.lvup{border:1px solid var(--gold);background:rgba(233,185,73,.1);border-radius:14px;padding:12px}
+/* forms */
+.q{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.q p{margin:0 0 8px;font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;font-weight:700;font-size:13.5px}
+.opt.on{background:var(--olive);border-color:var(--khaki);color:var(--sand)}
+input[type=date],input[type=number],textarea,select{background:var(--bg2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;width:100%}
+textarea{min-height:110px;font:12px ui-monospace,monospace}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:13px;color:var(--muted)}
+.toggle{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+/* history/heat */
+.heat{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.heat i{aspect-ratio:1;border-radius:4px;background:var(--panel2)}
+.heat i.l1{background:#3e4d2a}.heat i.l2{background:var(--olive2)}.heat i.fut{opacity:.35}
+.hist{list-style:none;padding:0;margin:0}
+.hist li{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.hist li b{font-family:Oswald;min-width:28px;color:var(--khaki)}
+.spark{width:100%;height:60px;display:block}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--sb));background:var(--sand);color:#151a10;font-weight:800;padding:10px 16px;border-radius:12px;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.hlm{animation:hlp 1.6s ease-in-out infinite}@keyframes hlp{0%,100%{opacity:.45}50%{opacity:.9}}
+.ob{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs hide" id="tabs"><div class="wrap">
+ <button data-t="home"><i>🎯</i>Hôm nay</button>
+ <button data-t="path"><i>🪖</i>Lộ trình</button>
+ <button data-t="lib"><i>📚</i>Bài tập</button>
+ <button data-t="prog"><i>📈</i>Tiến bộ</button>
+ <button data-t="set"><i>⚙️</i>Cài đặt</button>
+</div></nav>
+<div id="player" class="hide"></div>
+<div id="sheet" class="sheet hide"></div>
+
+<script>
+const G={ nguc:'Ngực', vai:'Vai', tsau:'Tay sau', ttruoc:'Tay trước', lung:'Lưng · Xô', chan:'Chân · Mông', bung:'Bụng · Core', cardio:'Cardio', kd:'Khởi động' };
+const BED={t:'rect'};
+const EX=[
+{id:'pushup',vn:'Hít đất chuẩn quân đội',en:'Push-up',g:['nguc','tsau','vai','bung'],lv:1,eb:1,kb:-1,hl:['arm','torso'],
+ poses:[{f:[40,106],p:[83,84],n:[121,65],w:[124,106]},{f:[40,106],p:[88,98],n:[129,91],w:[124,106]}],dur:[900,700],
+ ben:'Bài nền của mọi bài kiểm tra thể lực quân đội. Tăng sức đẩy, làm dày cơ ngực và tay sau. Bụng phải gồng để giữ thân thẳng.',
+ steps:['Hai tay đặt rộng hơn vai một chút, ngón tay hướng ra trước. Chân khép hoặc rộng bằng hông.','Siết mông và bụng để đầu, lưng và gót chân thành một đường thẳng.','Hạ người trong 2–3 giây, khuỷu tay khép khoảng 45° so với thân, đến khi ngực cách sàn khoảng một nắm tay.','Đẩy mạnh lên đến khi duỗi thẳng tay. Hít vào khi xuống, thở ra khi đẩy.'],
+ err:'Võng hông hoặc chổng mông. Khuỷu bè ngang 90° (dễ đau vai). Chỉ nhấp nửa biên độ.',
+ easy:'Tay chống lên mép giường, hoặc chống gối.',hard:'Hạ 3 giây, dừng 1 giây ở dưới. Chân gác giường. Hít đất kim cương.',q:'push up proper form'},
+{id:'incline',vn:'Hít đất nghiêng (tay lên giường)',en:'Incline push-up',g:['nguc','tsau'],lv:1,eb:1,kb:-1,hl:['arm','torso'],
+ props:[{t:'rect',x:128,y:76,w:66,h:32}],
+ poses:[{f:[30,106],p:[70,78],n:[104.5,54],w:[138,75]},{f:[30,106],p:[73,83],n:[110,63],w:[138,75]}],dur:[900,700],
+ ben:'Bước đệm cho người mới hoặc đang nặng cân. Phải đẩy ít trọng lượng hơn hít đất thường nên dễ học đúng kỹ thuật mà không đau vai, cổ tay.',
+ steps:['Đặt hai tay lên mép giường (hoặc bàn chắc kê sát tường), rộng hơn vai.','Lùi chân ra sau đến khi thân thẳng từ đầu đến gót.','Hạ ngực chạm mép giường, rồi đẩy lên.'],
+ err:'Đứng quá gần nên quá dễ. Võng lưng.',easy:'Chống tay vào tường.',hard:'Chống vào chỗ thấp hơn, rồi chuyển sang hít đất chuẩn.',
+ safe:'Giường hoặc bàn phải chắc, không trượt.',q:'incline push up bed'},
+{id:'decline',vn:'Hít đất chân gác giường',en:'Decline push-up',g:['nguc','vai','tsau'],lv:3,eb:1,kb:-1,hl:['arm','torso'],
+ props:[{t:'rect',x:0,y:78,w:42,h:30}],
+ poses:[{f:[34,76],p:[83,70],n:[124,65],w:[128,106]},{f:[34,76],p:[82,85],n:[124,92],w:[128,106]}],dur:[900,700],
+ ben:'Dồn nhiều trọng lượng lên tay hơn nên khó hơn hít đất thường. Tập nhiều vào ngực trên và vai trước.',
+ steps:['Mũi chân gác lên mép giường, hai tay dưới sàn rộng hơn vai.','Siết bụng và mông, thân thẳng.','Hạ ngực về phía sàn trong 2–3 giây, đẩy lên.'],
+ err:'Võng lưng dưới. Cúi gập cổ.',easy:'Hít đất thường.',hard:'Giữ 2 giây ở dưới. Kê chân cao hơn.',q:'decline push up'},
+{id:'diamond',vn:'Hít đất kim cương',en:'Diamond / close-grip push-up',g:['tsau','nguc'],lv:2,eb:1,kb:-1,hl:['arm'],
+ poses:[{f:[40,106],p:[83,84],n:[121,65],w:[117,106],w2:[115,106]},{f:[40,106],p:[88,98],n:[129,91],w:[117,106],w2:[115,106]}],dur:[900,700],
+ ben:'Bài chính cho cơ tay sau khi không có dụng cụ. Tay sau chiếm phần lớn khối cơ bắp tay, nên đây là bài quan trọng để tay to và săn.',
+ steps:['Hai ngón cái và hai ngón trỏ chạm nhau thành hình thoi, đặt dưới giữa ngực.','Thân thẳng như hít đất chuẩn.','Hạ người, khuỷu tay ép sát hai bên sườn.','Đẩy lên, siết cơ tay sau.'],
+ err:'Bè khuỷu ra ngoài. Đặt tay quá cao gần mặt.',easy:'Chống gối. Hoặc tách hai tay ra hơi hẹp hơn vai nếu đau cổ tay.',hard:'Hạ 3 giây. Chân gác giường.',
+ safe:'Đau cổ tay thì tách tay rộng hơn một chút.',q:'diamond push up form'},
+{id:'pike',vn:'Hít đất chữ V (vai)',en:'Pike push-up',g:['vai','tsau'],lv:2,eb:1,kb:-1,hl:['arm'],
+ poses:[{f:[66,106],p:[63,57],n:[97,81.5],w:[130,106]},{f:[66,106],p:[94,66],n:[130,93],w:[130,106]}],dur:[900,800],
+ ben:'Thay cho đẩy tạ qua đầu. Giúp vai to và rộng khi không có tạ.',
+ steps:['Từ tư thế hít đất, đẩy hông lên cao, người thành chữ V ngược.','Hai tay rộng bằng vai, chân đi gần về phía tay.','Gập khuỷu, hạ đỉnh đầu xuống sàn ở phía trước hai tay (đầu và hai tay thành hình tam giác).','Đẩy lên về chữ V.'],
+ err:'Hạ đầu thẳng xuống giữa hai tay (thành hít đất thường). Khuỷu bè rộng.',easy:'Giảm biên độ, chỉ hạ nửa đường.',hard:'Gác chân lên mép giường.',q:'pike push up form'},
+{id:'rocking',vn:'Rocking push-up',en:'Rocking push-up (rock-back)',g:['nguc','vai','tsau','kd'],lv:2,eb:1,kb:-1,hl:['arm','torso'],
+ poses:[{f:[40,106],p:[83,84],n:[121,65],w:[124,106]},{f:[40,106],p:[88,98],n:[129,91],w:[124,106]},{f:[40,106],p:[83,84],n:[121,65],w:[124,106]},{f:[40,106],p:[50,80],n:[86,96],w:[124,106],h:[96,93]}],
+ dur:[700,600,900,900],hold:[150,150,150,350],
+ ben:'Vừa đẩy vừa giãn. Pha chống đẩy tập ngực, vai, tay sau. Pha thu mông về gót giãn vai, lưng xô và hông, rất hợp với người ngồi máy tính nhiều.',
+ steps:['Hít đất 1 lần.','Giữ nguyên hai tay trên sàn, co gối và thu mông về phía gót. Ngực thấp, tay duỗi dài.','Dồn người ra trước về tư thế chống đẩy cao, vai thẳng trên cổ tay.','Lặp lại. Thở ra khi đẩy lên và khi dồn người ra trước.'],
+ err:'Dồn vai vượt quá xa cổ tay. Võng hông khi chống đẩy.',easy:'Chống gối.',hard:'Làm 2 lần hít đất cho mỗi lần thu mông.',q:'rocking push up'},
+{id:'dips',vn:'Chống mép giường / ghế',en:'Bench dips',g:['tsau','nguc'],lv:1,eb:1,kb:-1,feet:1,hl:['arm'],
+ props:[{t:'rect',x:0,y:72,w:58,h:36}],
+ poses:[{w:[56,70],n:[60,31],p:[62,73],f:[98,106]},{w:[56,70],n:[64,52],p:[66,94],f:[98,106]}],dur:[900,700],
+ ben:'Tập thẳng vào cơ tay sau, giúp tay săn và khỏe hơn ở các bài đẩy.',
+ steps:['Ngồi ở mép giường hoặc ghế chắc. Hai tay đặt cạnh hông, ngón tay hướng ra trước.','Trượt mông ra khỏi mép, gót chân chạm sàn.','Gập khuỷu, hạ người đến khi cánh tay trên gần song song với sàn (không quá 90°).','Đẩy lên đến khi duỗi thẳng tay.'],
+ err:'Hạ quá sâu nên đau vai trước. Khuỷu bè ra ngoài.',easy:'Co gối, đặt chân gần.',hard:'Duỗi thẳng chân, hoặc gác chân lên ghế khác.',
+ safe:'Nếu đau phía trước vai thì bỏ bài này, thay bằng hít đất kim cương.',q:'bench dips bed triceps'},
+{id:'squat',vn:'Squat tay không',en:'Bodyweight squat',g:['chan'],lv:1,eb:-1,kb:-1,feet:1,hl:['leg'],
+ poses:[{f:[100,106],p:[98,57],n:[100,15],w:[140,18]},{f:[100,106],p:[80,84],n:[101,48],w:[141,50]}],dur:[1000,800],
+ ben:'Chân là khối cơ lớn nhất cơ thể nên tập chân tiêu tốn năng lượng nhiều nhất. Là nền cho chạy, leo, mang vác.',
+ steps:['Chân rộng bằng vai, mũi chân hơi xoay ra ngoài, hai tay đưa ra trước.','Đẩy hông ra sau như ngồi xuống ghế. Gối đi theo hướng mũi chân.','Hạ đến khi đùi song song với sàn, lưng thẳng, gót bám sàn.','Đạp gót đứng lên, siết mông ở trên.'],
+ err:'Gối sụm vào trong. Nhón gót. Cong lưng.',easy:'Ngồi xuống ghế rồi đứng lên.',hard:'Hạ 3 giây. Squat Bulgaria. Squat bật nhảy (nếu sàn không gây ồn).',q:'bodyweight squat form'},
+{id:'lunge',vn:'Lunge lùi',en:'Reverse lunge',g:['chan'],lv:1,eb:1,kb:-1,feet:1,hl:['leg'],
+ poses:[{f:[104,106],f2:[96,106],p:[100,57],n:[100,15],w:[100,56]},{f:[110,106],f2:[60,101],t2:[66,107],p:[92,82],n:[94,40],w:[94,81]}],dur:[900,800],
+ ben:'Tập riêng từng chân để sửa lệch hai bên. Ít áp lực lên gối hơn lunge bước tới, chỉ cần khoảng 1,5 m sàn.',
+ steps:['Đứng thẳng, tay chống hông.','Bước một chân ra sau một bước dài.','Hạ đến khi gối sau gần chạm sàn, gối trước nằm trên cổ chân.','Đạp gót chân trước để đứng lên. Đổi chân.'],
+ err:'Thân đổ về trước. Gối trước sụm vào trong.',easy:'Vịn tường.',hard:'Squat Bulgaria.',q:'reverse lunge form'},
+{id:'bulgarian',vn:'Squat Bulgaria (chân sau gác giường)',en:'Bulgarian split squat',g:['chan'],lv:2,eb:1,kb:-1,feet:1,hl:['leg'],
+ props:[{t:'rect',x:0,y:76,w:48,h:32}],
+ poses:[{f:[100,106],f2:[46,74],t2:[38,75],p:[90,62],n:[93,20],w:[93,61]},{f:[100,106],f2:[46,74],t2:[38,75],p:[82,86],n:[88,45],w:[88,86]}],dur:[1000,800],
+ ben:'Bài chân mạnh nhất khi không có tạ. Gần như toàn bộ trọng lượng dồn lên chân trước.',
+ steps:['Đứng cách giường khoảng một bước dài, mu bàn chân sau gác lên mép giường.','Hạ người thẳng xuống đến khi đùi trước gần song song với sàn.','Đạp gót chân trước để đứng lên. Làm hết số lần rồi đổi chân.'],
+ err:'Chân trước quá gần giường nên phải nhón gót. Lắc người mất thăng bằng.',easy:'Lunge lùi.',hard:'Hạ 3 giây. Đeo balo.',q:'bulgarian split squat bodyweight'},
+{id:'bridge',vn:'Cầu mông',en:'Glute bridge',g:['chan','bung'],lv:1,eb:1,kb:-1,feet:1,hl:['leg','torso'],
+ poses:[{n:[50,100],p:[90,102],f:[122,106],w:[91,104],h:[39,100]},{n:[50,100],p:[84,77],f:[122,106],w:[91,104],h:[39,100]}],dur:[800,900],hold:[200,900],
+ ben:'Đánh thức cơ mông bị "ngủ quên" do ngồi lâu. Giúp giảm đau lưng dưới.',
+ steps:['Nằm ngửa, co gối, gót chân gần mông.','Siết mông, đẩy hông lên đến khi vai, hông và gối thẳng hàng.','Giữ 1–2 giây, hạ chậm.'],
+ err:'Ưỡn lưng thay vì siết mông. Đẩy bằng mũi chân.',easy:'Nâng hông thấp hơn.',hard:'Cầu mông 1 chân. Giữ 3 giây ở trên.',q:'glute bridge form'},
+{id:'calf',vn:'Nhón bắp chân',en:'Calf raise',g:['chan'],lv:1,eb:1,kb:-1,feet:1,hl:['leg'],
+ poses:[{p:[100,57],n:[100,15],w:[101,56],f:[100,106]},{p:[100,50],n:[100,8],w:[101,49],f:[100,99],t:[107,106.5],t2:[104,106.5]}],dur:[600,900],hold:[200,600],
+ ben:'Bắp chân và cổ chân khỏe hơn cho chạy bộ, đứng lâu. Giúp máu ở chân lưu thông tốt hơn khi ngồi nhiều.',
+ steps:['Đứng thẳng, có thể vịn tường. Muốn biên độ lớn hơn thì đứng mũi chân trên quyển sách dày.','Nhón gót cao hết mức, giữ 1 giây.','Hạ chậm trong 2 giây.'],
+ err:'Nhún nhanh, không giữ ở trên.',easy:'Làm 2 chân.',hard:'Làm 1 chân.',q:'calf raise form'},
+{id:'wallsit',vn:'Ngồi tường',en:'Wall sit',g:['chan'],lv:1,eb:1,kb:-1,feet:1,hl:['leg'],
+ props:[{t:'rect',x:28,y:-12,w:12,h:120}],
+ poses:[{p:[46,58],n:[46,16],f:[60,106],w:[47,57]},{p:[46,82],n:[46,40],f:[72,106],w:[64,78]}],dur:[1200,1000],hold:[400,2600],
+ ben:'Bài giữ tĩnh kiểu quân đội. Tăng sức bền đùi, không gây ồn.',
+ steps:['Áp lưng vào tường, chân bước ra trước khoảng 2 bàn chân.','Trượt xuống đến khi đùi song song với sàn, gối vuông góc và nằm trên cổ chân.','Giữ, thở đều.'],
+ err:'Gối vượt quá mũi chân. Chống tay lên đùi.',easy:'Ngồi cao hơn.',hard:'Ngồi thấp hơn, giữ lâu hơn, hoặc nhấc 1 chân.',q:'wall sit form'},
+{id:'plank',vn:'Plank cẳng tay',en:'Forearm plank',g:['bung'],lv:1,eb:1,kb:-1,hl:['torso'],
+ poses:[{f:[30,106],p:[77.5,94],n:[118,84],w:[139,105]},{f:[30,106],p:[77.5,93],n:[118,84],w:[139,105]}],dur:[1500,1500],
+ ben:'Cơ bụng sâu và core chắc giúp bảo vệ cột sống, hỗ trợ mọi bài khác, giảm đau lưng khi ngồi lâu.',
+ steps:['Khuỷu tay đặt dưới vai, hai cẳng tay song song.','Siết mông, siết bụng như sắp bị đấm vào bụng.','Đầu, hông và gót thành một đường thẳng. Thở đều, không nín thở.'],
+ err:'Hông võng xuống hoặc chổng lên. Nín thở.',easy:'Chống gối.',hard:'Plank nghiêng. Nâng 1 tay hoặc 1 chân.',q:'forearm plank form'},
+{id:'mountain',vn:'Leo núi',en:'Mountain climber',g:['cardio','bung'],lv:2,eb:1,kb:-1,hl:['leg','torso'],
+ poses:[{f:[92,106],f2:[40,106],p:[83,82],n:[121,65],w:[124,106]},{f:[40,106],f2:[92,106],p:[83,82],n:[121,65],w:[124,106]}],dur:[330,330],hold:[60,60],
+ ben:'Cardio cường độ cao mà không cần chạy, ít gây ồn. Tập luôn bụng và vai.',
+ steps:['Vào tư thế chống đẩy cao.','Kéo gối phải về phía ngực, rồi đổi chân liên tục.','Giữ hông thấp, vai thẳng trên cổ tay.'],
+ err:'Chổng mông. Vai lùi ra sau cổ tay.',easy:'Bước chậm từng chân, hoặc chống tay lên giường.',hard:'Nhanh hơn. Đưa gối chéo về khuỷu tay bên kia.',q:'mountain climbers form'},
+{id:'burpee',vn:'Burpee',en:'Burpee (step-back / jump)',g:['cardio','chan','nguc'],lv:2,eb:1,kb:-1,hl:['leg','arm','torso'],vb:'0 -32 200 142',
+ poses:[{f:[100,106],p:[100,57],n:[100,15],w:[101,56]},{f:[100,106],p:[92,86],n:[122,64],w:[124,106]},{f:[40,106],p:[83,84],n:[121,65],w:[124,106]},{f:[100,106],p:[92,86],n:[122,64],w:[124,106]},{f:[100,106],p:[100,57],n:[100,15],w:[101,56]},{f:[100,106],p:[100,57],n:[100,15],w:[103,-26],w2:[97,-26]}],
+ dur:[600,600,600,600,450,450],hold:[200,100,250,100,50,250],
+ ben:'Bài kinh điển của quân đội, tập toàn thân và tim phổi. Tiêu tốn năng lượng nhiều nhất trong các bài tay không.',
+ steps:['Đứng thẳng, rồi ngồi xổm và đặt hai tay xuống sàn.','Bước (hoặc bật) hai chân ra sau thành tư thế chống đẩy. Có thể thêm 1 lần hít đất.','Bước (hoặc bật) chân về.','Đứng dậy, vươn hai tay lên đầu (hoặc bật nhảy).'],
+ err:'Võng lưng khi đưa chân ra sau. Tiếp đất nặng nề.',easy:'Bản bước từng chân, không nhảy (không ồn, hợp với chung cư).',hard:'Thêm hít đất và bật nhảy.',q:'burpee proper form'},
+{id:'stepjack',vn:'Bước dang tay chân',en:'Low-impact jumping jack',g:['cardio','kd'],lv:1,front:1,eb:-1,eb2:1,kb:1,kb2:-1,hl:[],vb:'0 -32 200 142',
+ poses:[{n:[100,15],p:[100,57],w:[91,56],w2:[109,56],f:[95,106],f2:[105,106]},{n:[100,17],p:[100,59],w:[81,-20],w2:[119,-20],f:[78,106],f2:[105,106]},{n:[100,15],p:[100,57],w:[91,56],w2:[109,56],f:[95,106],f2:[105,106]},{n:[100,17],p:[100,59],w:[81,-20],w2:[119,-20],f:[95,106],f2:[122,106]}],
+ dur:[450,450,450,450],hold:[80,80,80,80],
+ ben:'Bản không nhảy của bật dang tay chân. Làm nóng tim và khớp vai, không ồn, không đau gối.',
+ steps:['Đứng thẳng, hai tay xuôi.','Bước chân trái sang ngang, đồng thời vung hai tay lên qua đầu.','Thu về, rồi đổi sang chân phải.'],
+ err:'Rụt cổ, vung tay hời hợt.',easy:'Chỉ vung tay ngang vai.',hard:'Bật nhảy dang tay chân.',q:'low impact jumping jacks'},
+{id:'march',vn:'Chạy nâng gối tại chỗ',en:'High knees / march',g:['cardio'],lv:1,eb:1,kb:-1,feet:1,hl:['leg'],
+ poses:[{p:[100,57],n:[101,15],f:[104,88],f2:[99,106],w:[86,52],w2:[114,40]},{p:[100,57],n:[101,15],f:[99,106],f2:[104,88],w:[114,40],w2:[86,52]}],dur:[380,380],hold:[40,40],
+ ben:'Thay cho chạy bộ khi không có thời gian ra ngoài. Tập tim mạch, cơ gập hông và bụng.',
+ steps:['Đứng thẳng, nâng gối lên ngang hông, luân phiên hai chân.','Tay đánh như khi chạy.','Tiếp đất bằng mũi chân, nhẹ nhàng.'],
+ err:'Ngả người ra sau. Dậm chân mạnh gây ồn.',easy:'Đi bước nâng gối chậm.',hard:'Chạy nhanh hết sức trong 20 giây.',q:'high knees exercise form'},
+{id:'superman',vn:'Siêu nhân',en:'Superman',g:['lung','bung'],lv:1,eb:1,kb:-1,hl:['torso'],
+ poses:[{f:[30,104],p:[80,102],n:[121,102],w:[162,103]},{f:[33,94],p:[80,102],n:[119,90],w:[158,80]}],dur:[800,800],hold:[300,1500],
+ ben:'Tập lưng dưới, lưng trên và mông, cân bằng với các bài bụng. Chống còng lưng do ngồi máy tính.',
+ steps:['Nằm sấp, hai tay duỗi về phía trước.','Đồng thời nâng tay, ngực và chân lên khỏi sàn. Mắt nhìn xuống sàn để cổ thẳng.','Giữ 2–3 giây rồi hạ xuống.'],
+ err:'Ngửa cổ. Giật mạnh lên.',easy:'Nâng tay và chân luân phiên.',hard:'Giữ lâu hơn.',q:'superman exercise form'},
+{id:'pulldown',vn:'Kéo xô nằm sấp',en:'Prone lat pulldown (+ Y-T-W)',g:['lung'],lv:1,eb:-1,kb:-1,hl:['arm','torso'],
+ poses:[{f:[30,104],p:[80,102],n:[119,94],w:[159,84]},{f:[30,104],p:[80,102],n:[119,92],w:[120,86]}],dur:[800,800],hold:[250,900],
+ ben:'Đánh thức cơ xô và lưng trên khi không có xà đơn. Giúp sửa vai tròn và cổ rùa của dân văn phòng.',
+ steps:['Nằm sấp, hai tay duỗi ra trước thành hình chữ Y. Nâng tay và ngực nhẹ khỏi sàn.','Kéo khuỷu tay xuống sát sườn như đang kéo xà, ép hai bả vai vào nhau.','Giữ 2 giây, rồi duỗi tay lại.','Biến thể Y-T-W: dang tay theo hình chữ Y, rồi T, rồi W, nâng lên và giữ 2 giây ở mỗi tư thế.'],
+ err:'Nhún vai lên tai. Ngửa cổ.',easy:'Không nâng ngực.',hard:'Mỗi tay cầm một chai nước 0,5 lít.',q:'prone lat pulldown floor'},
+{id:'doorrow',vn:'Kéo khăn qua cửa',en:'Door towel row',g:['lung','ttruoc'],lv:1,eb:1,kb:-1,feet:1,hl:['arm','torso'],
+ props:[{t:'rect',x:171,y:-12,w:7,h:120},{t:'rect',x:165,y:36,w:6,h:5}],ropes:[{a:[168,38],b:'w'}],
+ poses:[{f:[140,106],p:[112,66],n:[88,31.5],w:[129,36]},{f:[140,106],p:[123,60],n:[109,20.5],w:[128,31]}],dur:[900,1100],hold:[200,500],
+ ben:'Bài kéo chính khi không có xà. Giúp lưng dày, tập luôn cơ tay trước và vai sau.',
+ steps:['Buộc một nút to ở giữa khăn tắm dày, vắt qua đỉnh cửa sao cho nút nằm ở phía bên kia. Hoặc quấn khăn quanh tay nắm cửa.','Đóng chặt cửa và khóa lại. Anh đứng ở phía mà khi kéo, cửa bị ép vào khung (phía mình phải đẩy thì cửa mới mở).','Nắm hai đầu khăn, chân sát cửa, ngả người ra sau đến khi tay thẳng.','Kéo ngực về phía cửa, khuỷu ép sát sườn, ép hai bả vai. Hạ người chậm trong 2–3 giây.'],
+ err:'Nhún vai. Võng hông. Kéo bằng cách giật người.',easy:'Đứng thẳng hơn.',hard:'Bước chân gần cửa hơn để ngả sâu. Kéo 1 tay.',
+ safe:'Kiểm tra bản lề và tay nắm trước. Báo người nhà không mở cửa khi anh đang tập.',q:'door towel row'},
+{id:'tablerow',vn:'Kéo người gầm bàn',en:'Table inverted row',g:['lung','ttruoc'],lv:2,eb:-1,kb:1,feet:1,hl:['arm','torso'],
+ props:[{t:'rect',x:100,y:45,w:96,h:7},{t:'rect',x:186,y:52,w:6,h:56}],
+ poses:[{f:[30,106],t:[22,107],t2:[19,107],p:[62,100],n:[102,93],w:[102,52]},{f:[30,106],t:[22,107],t2:[19,107],p:[66,74],n:[106,62],w:[102,52]}],dur:[1000,800],hold:[200,500],
+ ben:'Gần với kéo xà nhất khi tập ở nhà, tải nặng hơn kéo khăn. Nắm ngửa lòng bàn tay sẽ tập bắp tay trước nhiều hơn.',
+ steps:['Nằm ngửa dưới một chiếc bàn ăn hoặc bàn làm việc nặng, chắc. Nắm mép bàn, hai tay rộng bằng vai.','Co gối (dễ) hoặc duỗi thẳng chân (khó).','Siết mông để thân thẳng, kéo ngực lên chạm mép bàn.','Hạ người chậm.'],
+ err:'Võng hông. Đưa cằm lên thay vì đưa ngực lên.',easy:'Co gối nhiều hơn.',hard:'Duỗi thẳng chân. Gác chân lên ghế.',
+ safe:'Bàn phải nặng, chắc, không lật. Thử kéo nhẹ trước. Không dùng bàn gấp hoặc bàn kính.',q:'table inverted row at home'},
+{id:'towelcurl',vn:'Cuốn tay bằng khăn',en:'Towel biceps curl',g:['ttruoc'],lv:1,eb:1,kb:-1,feet:1,hl:['arm'],
+ ropes:[{a:'w',b:'f'}],
+ poses:[{p:[100,57],n:[100,15],w:[106,56],f:[108,96],f2:[98,106]},{p:[100,57],n:[100,15],w:[116,34],f:[114,74],f2:[98,106]}],dur:[1600,1600],hold:[200,400],
+ ben:'Tự tạo lực cản bằng chân để tập thẳng vào bắp tay trước mà không cần tạ.',
+ steps:['Đứng trên một chân (vịn tường nếu cần). Bàn chân kia đặt vào giữa khăn.','Hai tay nắm hai đầu khăn, khuỷu tay ép sát sườn.','Chân đạp xuống để cản, tay cuốn lên chậm trong 3 giây, hạ xuống trong 3 giây, luôn giữ khăn căng.','Cách khác: cho sách hoặc chai nước vào balo (5–10 kg), cầm quai balo và cuốn như tạ đòn.'],
+ err:'Đưa khuỷu tay ra trước. Đung đưa người.',easy:'Chân cản nhẹ hơn.',hard:'Chân cản mạnh hơn. Balo nặng hơn.',q:'towel bicep curl'},
+{id:'flutter',vn:'Đá chân vẫy',en:'Flutter kicks',g:['bung'],lv:2,eb:1,kb:-1,hl:['torso','leg'],
+ poses:[{n:[58,102],p:[98,104],f:[146,88],f2:[147,100],w:[97,106],h:[47,99]},{n:[58,102],p:[98,104],f:[147,100],f2:[146,88],w:[97,106],h:[47,99]}],dur:[420,420],hold:[40,40],
+ ben:'Bài bụng đặc trưng của quân đội, tăng sức bền bụng dưới và cơ gập hông.',
+ steps:['Nằm ngửa, hai tay đặt dưới mông, lưng dưới ép xuống sàn.','Nâng hai chân cách sàn 10–15 cm.','Đá chân lên xuống luân phiên với biên độ nhỏ.'],
+ err:'Lưng dưới cong khỏi sàn gây đau lưng. Khi đó nâng chân cao hơn.',easy:'Co gối.',hard:'Đá chậm hơn. Nâng vai lên khỏi sàn.',q:'flutter kicks form'},
+{id:'crunch',vn:'Gập bụng',en:'Crunch',g:['bung'],lv:1,eb:1,kb:-1,feet:1,hl:['torso'],
+ poses:[{n:[50,100],p:[92,102],f:[130,106],w:[89,104],h:[39,100]},{n:[60,83],p:[92,102],f:[130,106],w:[96,78],h:[52,76]}],dur:[800,900],hold:[200,500],
+ ben:'Tập cơ bụng thẳng. An toàn cho cột sống hơn gập bụng ngồi dậy hết biên độ.',
+ steps:['Nằm ngửa, co gối, hai tay với về phía gối hoặc chạm nhẹ thái dương.','Cuộn vai lên khỏi sàn, ép xương sườn về phía hông.','Giữ 1 giây, hạ chậm.'],
+ err:'Dùng tay kéo cổ. Bật người lên.',easy:'Biên độ ngắn hơn.',hard:'Giữ 2 giây ở trên. Ôm chai nước trước ngực.',q:'crunch exercise form'},
+{id:'inchworm',vn:'Sâu đo',en:'Inchworm',g:['kd','vai','bung'],lv:1,eb:-1,kb:-1,hl:['arm','torso'],
+ poses:[{f:[100,106],p:[100,57],n:[100,15],w:[101,56]},{f:[100,106],p:[92,64],n:[126,88],w:[150,106]},{f:[100,106],p:[143.6,84],n:[181,65],w:[184,106]},{f:[100,106],p:[92,64],n:[126,88],w:[150,106]}],
+ dur:[800,1100,1100,800],hold:[250,150,350,150],
+ ben:'Bài khởi động toàn thân: giãn đùi sau, làm nóng vai và bụng.',
+ steps:['Đứng thẳng, gập người cho tay chạm sàn (gối hơi chùng).','Bò hai tay ra trước đến tư thế chống đẩy.','Bò tay về, rồi đứng dậy.'],
+ err:'Bò tay quá xa nên võng lưng.',easy:'Gối chùng nhiều hơn.',hard:'Thêm 1 lần hít đất ở tư thế chống đẩy.',q:'inchworm exercise'}
+];
+
+
+/* ============ FIGURE ENGINE ============ */
+const NS='http://www.w3.org/2000/svg';
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e}
+function ik(a,b,l1,l2,s){const dx=b[0]-a[0],dy=b[1]-a[1];let d=Math.hypot(dx,dy)||0.001;const mx=l1+l2-0.01;let bx=b[0],by=b[1];if(d>mx){bx=a[0]+dx/d*mx;by=a[1]+dy/d*mx;d=mx}
+ const th=Math.atan2(dy,dx);const c=(l1*l1+d*d-l2*l2)/(2*l1*d);const al=Math.acos(Math.max(-1,Math.min(1,c)));const g=th+s*al;return[[a[0]+l1*Math.cos(g),a[1]+l1*Math.sin(g)],[bx,by]]}
+function prep(ex){
+ ex._P=ex.poses.map(P=>{const q=JSON.parse(JSON.stringify(P));
+  if(!q.w2)q.w2=[q.w[0]-3,q.w[1]]; if(!q.f2)q.f2=[q.f[0]-3,q.f[1]];
+  if(ex.feet){if(!q.t)q.t=[q.f[0]+8,q.f[1]+1]; if(!q.t2)q.t2=[q.f2[0]+8,q.f2[1]+1];}
+  if(!q.h){if(ex.front)q.h=[q.n[0],q.n[1]-11];else{const dx=q.n[0]-q.p[0],dy=q.n[1]-q.p[1],d=Math.hypot(dx,dy)||1;q.h=[q.n[0]+dx/d*11,q.n[1]+dy/d*11]}}
+  return q});
+ const n=ex._P.length; ex._dur=ex.dur||Array(n).fill(800); ex._hold=ex.hold||Array(n).fill(250);
+ ex._cyc=ex._dur.reduce((a,b)=>a+b,0)+ex._hold.reduce((a,b)=>a+b,0);
+}
+function lerpP(A,B,t){const o={};for(const k in A){if(B[k])o[k]=[A[k][0]+(B[k][0]-A[k][0])*t,A[k][1]+(B[k][1]-A[k][1])*t];else o[k]=A[k]}return o}
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+const COL='#d9cfa6',HOT='#ff6b3d';
+function buildFig(ex,box){
+ const svg=el('svg',{viewBox:ex.vb||'0 -12 200 122',role:'img','aria-label':'Hình động: '+ex.vn});
+ const defs=el('defs',{},svg);
+ el('line',{x1:0,y1:108,x2:200,y2:108,stroke:'#4a5636','stroke-width':2,'stroke-dasharray':'4 4'},svg);
+ (ex.props||[]).forEach(p=>{if(p.t==='rect')el('rect',{x:p.x,y:p.y,width:p.w,height:p.h,rx:2,fill:'#2b3421',stroke:'#5b6b3a','stroke-width':1.2},svg)});
+ const hl=ex.hl||[];const cA=hl.includes('arm')?HOT:COL,cL=hl.includes('leg')?HOT:COL,cT=hl.includes('torso')?HOT:COL;
+ const back=el('g',{opacity:ex.front?1:.42},svg);
+ const R={};
+ const pl=(par,c,w)=>el('polyline',{fill:'none',stroke:c,'stroke-width':w,'stroke-linecap':'round','stroke-linejoin':'round'},par);
+ R.leg2=pl(back,cL,5);R.arm2=pl(back,cA,4.6);
+ R.torso=pl(svg,cT,6.5);
+ R.head=el('circle',{r:7,fill:'#141a10',stroke:COL,'stroke-width':3},svg);
+ R.leg=pl(svg,cL,5.4);R.arm=pl(svg,cA,5);
+ R.ropes=(ex.ropes||[]).map(()=>el('line',{stroke:'#cfd8e3','stroke-width':2.2,'stroke-dasharray':'3 2','stroke-linecap':'round'},svg));
+ box.appendChild(svg);
+ return {ex,R,t0:performance.now()};
+}
+const f2s=a=>a.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ');
+function draw(F,P){const ex=F.ex,R=F.R;
+ const [e1,w1]=ik(P.n,P.w,21,21,ex.eb),[e2,w2]=ik(P.n,P.w2,21,21,ex.eb2??ex.eb);
+ const [k1,f1]=ik(P.p,P.f,25,25,ex.kb),[k2,f2]=ik(P.p,P.f2,25,25,ex.kb2??ex.kb);
+ const L1=[P.p,k1,f1],L2=[P.p,k2,f2]; if(P.t){L1.push(P.t);L2.push(P.t2)}
+ R.leg.setAttribute('points',f2s(L1));R.leg2.setAttribute('points',f2s(L2));
+ R.arm.setAttribute('points',f2s([P.n,e1,w1]));R.arm2.setAttribute('points',f2s([P.n,e2,w2]));
+ R.torso.setAttribute('points',f2s([P.p,P.n]));
+ R.head.setAttribute('cx',P.h[0].toFixed(1));R.head.setAttribute('cy',P.h[1].toFixed(1));
+ (ex.ropes||[]).forEach((r,i)=>{const pt=v=>v==='w'?w1:v==='f'?f1:v;const a=pt(r.a),b=pt(r.b);const L=R.ropes[i];L.setAttribute('x1',a[0]);L.setAttribute('y1',a[1]);L.setAttribute('x2',b[0]);L.setAttribute('y2',b[1])});
+}
+function poseAt(ex,ms){const n=ex._P.length;let t=ms%ex._cyc;for(let i=0;i<n;i++){const h=ex._hold[i];if(t<h)return ex._P[i];t-=h;const d=ex._dur[i];if(t<d)return lerpP(ex._P[i],ex._P[(i+1)%n],ease(t/d));t-=d}return ex._P[0]}
+const RM=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+const FIGS=[];const active=new Set();
+function loop(ts){active.forEach(F=>draw(F,poseAt(F.ex,ts-F.t0)));requestAnimationFrame(loop)}
+
+
+
+/* ===== extra exercises for the app ===== */
+EX.push(
+{id:'wallpush',vn:'Hít đất vào tường',en:'Wall push-up',g:['nguc','tsau'],lv:1,eb:1,kb:-1,feet:1,hl:['arm','torso'],props:[{t:'rect',x:150,y:-12,w:10,h:120}],
+ poses:[{f:[74,106],p:[93.7,61.2],n:[110,24],w:[150,26]},{f:[74,106],p:[104.5,67.7],n:[130,35.6],w:[150,26]}],dur:[900,700],
+ ben:'Bậc khởi đầu cho người lâu không tập hoặc đang nặng cân. Làm quen kỹ thuật đẩy mà gần như không ép vai, cổ tay.',
+ steps:['Đứng cách tường khoảng 1 bước dài, hai tay đặt lên tường ngang vai, rộng hơn vai.','Siết bụng, thân thẳng từ đầu tới gót.','Gập khuỷu đưa ngực về sát tường trong 2 giây, rồi đẩy ra.'],
+ err:'Võng lưng, chỉ gập cổ về tường.',easy:'Đứng gần tường hơn.',hard:'Lùi chân xa hơn, rồi lên hít đất nghiêng.',q:'wall push up'},
+{id:'kneelpush',vn:'Hít đất chống gối',en:'Kneeling push-up',g:['nguc','tsau'],lv:1,eb:1,kb:-1,hl:['arm','torso'],
+ poses:[{f:[44,96],p:[87,90],n:[122,65],w:[125,106]},{f:[44,96],p:[92,100.6],n:[133,92],w:[125,106]}],dur:[900,700],
+ ben:'Nặng hơn hít đất nghiêng, nhẹ hơn hít đất chuẩn. Giữ đúng tư thế gối–hông–vai thẳng hàng thì vẫn tập ngực, tay sau rất tốt.',
+ steps:['Quỳ trên khăn gấp, hai tay rộng hơn vai.','Lùi gối ra sau đến khi gối, hông, vai thành một đường thẳng. Không để hông cao.','Hạ ngực gần sát sàn trong 2–3 giây, đẩy lên.'],
+ err:'Chổng hông lên cao (bài thành quá nhẹ). Khuỷu bè ngang.',easy:'Hít đất nghiêng.',hard:'Hít đất chuẩn.',q:'kneeling push up proper form'},
+{id:'kneeplank',vn:'Plank chống gối',en:'Kneeling forearm plank',g:['bung'],lv:1,eb:1,kb:-1,hl:['torso'],
+ poses:[{f:[30,94],p:[74,99],n:[114,86],w:[135,105]},{f:[30,94],p:[74,98],n:[114,86],w:[135,105]}],dur:[1500,1500],
+ ben:'Bản dễ của plank, tập cơ bụng sâu để bảo vệ lưng.',
+ steps:['Chống cẳng tay, khuỷu dưới vai, quỳ gối.','Lùi gối để gối–hông–vai thẳng hàng, siết mông và bụng.','Thở đều, giữ đúng thời gian.'],
+ err:'Hông chổng cao hoặc võng.',easy:'Giữ ngắn hơn, nghỉ nhiều hơn.',hard:'Plank chuẩn.',q:'kneeling plank'},
+{id:'shouldertap',vn:'Plank chạm vai',en:'Plank shoulder taps',g:['bung','vai'],lv:2,eb:1,kb:-1,hl:['torso','arm'],
+ poses:[{f:[40,106],p:[83,84],n:[121,65],w:[124,106],w2:[121,106]},{f:[40,106],p:[83,84],n:[121,65],w:[117,70],w2:[121,106]},{f:[40,106],p:[83,84],n:[121,65],w:[124,106],w2:[121,106]},{f:[40,106],p:[83,84],n:[121,65],w:[124,106],w2:[117,70]}],
+ dur:[450,450,450,450],hold:[200,250,200,250],
+ ben:'Tập cơ bụng chống xoay và vai. Khó hơn plank vì thân phải giữ không lắc khi nhấc tay.',
+ steps:['Tư thế chống đẩy cao, chân rộng hơn hông (càng rộng càng dễ).','Nhấc một tay chạm vai đối diện, đặt lại, đổi tay.','Giữ hông không xoay, không lắc.'],
+ err:'Lắc hông theo tay. Làm quá nhanh.',easy:'Chống gối, hoặc dang chân rộng.',hard:'Khép chân, chạm chậm 2 giây.',q:'plank shoulder taps form'},
+{id:'hollow',vn:'Giữ thuyền (hollow hold)',en:'Hollow body hold',g:['bung'],lv:2,eb:-1,kb:-1,hl:['torso','leg'],
+ poses:[{n:[66,100],p:[100,104],f:[150,100],w:[26,98],h:[55,100]},{n:[70,92],p:[100,104],f:[148,90],w:[32,84],h:[60,88]}],dur:[900,900],hold:[300,2500],
+ ben:'Bài nền của thể dục dụng cụ: cơ bụng trước rất khỏe, giúp mọi bài khác chắc hơn.',
+ steps:['Nằm ngửa, ép lưng dưới xuống sàn.','Nâng vai và hai chân khỏi sàn, tay duỗi qua đầu, người cong nhẹ như cái thuyền.','Giữ, thở ngắn đều. Lưng dưới luôn chạm sàn.'],
+ err:'Lưng dưới bị nhấc khỏi sàn.',easy:'Co gối, tay ôm đầu gối.',hard:'Duỗi thẳng tay chân, hạ thấp hơn.',q:'hollow body hold'},
+{id:'boxsquat',vn:'Squat ngồi xuống giường',en:'Box squat (to bed)',g:['chan'],lv:1,eb:-1,kb:-1,feet:1,hl:['leg'],props:[{t:'rect',x:36,y:86,w:46,h:22}],
+ poses:[{f:[100,106],p:[98,57],n:[100,15],w:[140,18]},{f:[100,106],p:[80,83],n:[101,47],w:[141,49]}],dur:[1000,800],hold:[250,500],
+ ben:'Bậc đầu của squat: có giường đỡ phía sau nên an toàn cho gối và học đúng cách đẩy hông ra sau.',
+ steps:['Đứng trước mép giường, chân rộng bằng vai.','Đẩy hông ra sau, ngồi chạm nhẹ mép giường (không ngồi phịch).','Đạp gót đứng lên, siết mông.'],
+ err:'Ngồi phịch xuống. Gối sụm vào trong.',easy:'Dùng ghế cao hơn.',hard:'Squat tay không.',q:'box squat bodyweight'},
+{id:'tablerow2',vn:'Kéo gầm bàn chân duỗi',en:'Table inverted row, straight legs',g:['lung','ttruoc'],lv:3,eb:1,kb:-1,feet:1,hl:['arm','torso'],
+ props:[{t:'rect',x:106,y:45,w:94,h:7},{t:'rect',x:192,y:52,w:6,h:56}],
+ poses:[{f:[18,106],t:[22,98],t2:[19,98],p:[66.5,99],n:[108,93],w:[108,52]},{f:[18,106],t:[22,98],t2:[19,98],p:[61.1,82.8],n:[96,64],w:[108,52]}],dur:[1000,800],hold:[200,500],
+ ben:'Gần nhất với kéo xà khi ở nhà. Tập dày lưng, xô và bắp tay trước.',
+ steps:['Nằm dưới bàn nặng, chắc; nắm mép bàn rộng bằng vai.','Duỗi thẳng chân, gót chạm sàn, siết mông để thân thẳng.','Kéo ngực lên chạm mép bàn, ép bả vai; hạ chậm 2–3 giây.'],
+ err:'Võng hông. Đưa cằm lên thay vì ngực.',easy:'Co gối.',hard:'Gác chân lên ghế, giữ 2 giây ở trên.',safe:'Bàn phải nặng, chắc, không lật. Không dùng bàn gấp, bàn kính.',q:'table inverted row straight legs'},
+{id:'pseudo',vn:'Hít đất nắm đấm ngả trước',en:'Knuckle push-up, forward lean',g:['vai','nguc','tsau'],lv:3,eb:1,kb:-1,hl:['arm','torso'],
+ poses:[{f:[42,106],p:[84,80],n:[124,66],w:[114,106]},{f:[42,106],p:[92,100],n:[134,92],w:[114,106]}],dur:[1000,800],
+ ben:'Dồn nhiều tải lên vai trước và ngực. Bước làm quen với các bài khó kiểu planche.',
+ steps:['Chống nắm đấm ngang ngực dưới, chân thẳng.','Dồn vai ra trước cổ tay một chút, siết bụng.','Hạ ngực, đẩy lên, giữ nguyên độ ngả.'],
+ err:'Ngả quá xa ngay từ đầu.',easy:'Hít đất chân gác giường.',hard:'Ngả xa hơn từng chút.',safe:'Chống trên thảm hoặc khăn gấp. Đau cổ tay, vai thì lùi bậc.',q:'pseudo planche push up knuckles'}
+);
+/* ===== BODY RENDERER v2 (overrides stick figure) ===== */
+const V2={skin:'#c98f63',skinB:'#a87450',skinD:'#7d5537',tank:'#566b33',tankB:'#435427',shorts:'#1c2018',shortsB:'#121510',shoe:'#2a2a2a',shoeB:'#1b1b1b',hair:'#17110c',hot:'#ff4d2e'};
+const vadd=(a,b)=>[a[0]+b[0],a[1]+b[1]],vsub=(a,b)=>[a[0]-b[0],a[1]-b[1]],vmul=(a,k)=>[a[0]*k,a[1]*k],vlen=a=>Math.hypot(a[0],a[1]),vunit=a=>{const l=vlen(a)||1;return[a[0]/l,a[1]/l]},vperp=a=>[-a[1],a[0]],vlerp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
+const FP=p=>p[0].toFixed(1)+' '+p[1].toFixed(1);
+function smoothP(pts){const n=pts.length;let d='M'+FP(pts[0]);const P=i=>pts[(i+n)%n];for(let i=0;i<n;i++){const p0=P(i-1),p1=P(i),p2=P(i+1),p3=P(i+2);d+='C'+FP(vadd(p1,vmul(vsub(p2,p0),1/6)))+' '+FP(vsub(p2,vmul(vsub(p3,p1),1/6)))+' '+FP(p2)}return d+'Z'}
+function limbP(A,B,wa,wm,wb){const u=vunit(vsub(B,A)),nn=vperp(u),M=vlerp(A,B,.45);return smoothP([vadd(A,vmul(nn,wa)),vadd(M,vmul(nn,wm)),vadd(B,vmul(nn,wb)),vadd(B,vmul(u,wb*.6)),vadd(B,vmul(nn,-wb)),vadd(M,vmul(nn,-wm)),vadd(A,vmul(nn,-wa)),vsub(A,vmul(u,wa*.5))])}
+function torsoP(p,n,from,to,flip){const ax=vsub(n,p),u=vunit(ax),L=vlen(ax),nn=vmul(vperp(u),flip?-1:1);
+ const back=[[-.06,-6.6],[.1,-7.8],[.3,-5.6],[.55,-6.2],[.8,-7.2],[1.0,-5.2]],front=[[1.0,4.2],[.86,7.8],[.68,8.4],[.5,6.4],[.3,6.0],[.1,6.6],[-.06,5.8]];
+ const ip=(arr,t)=>{for(let i=0;i<arr.length-1;i++){const[a,sa]=arr[i],[b,sb]=arr[i+1];if((t-a)*(t-b)<=0)return sa+(sb-sa)*(t-a)/((b-a)||1)}return arr[arr.length-1][1]};
+ let B=back.filter(([t])=>t>=from-1e-6&&t<=to+1e-6),Fr=front.filter(([t])=>t>=from-1e-6&&t<=to+1e-6);
+ if(to<1){B=B.concat([[to,ip(back,to)]]);Fr=[[to,ip(front.slice().reverse(),to)]].concat(Fr)}
+ if(from>-.06){B=[[from,ip(back,from)]].concat(B);Fr=Fr.concat([[from,ip(front.slice().reverse(),from)]])}
+ const at=(t,s)=>vadd(vadd(p,vmul(u,t*L)),vmul(nn,s));
+ return smoothP(B.map(([t,s])=>at(t,s)).concat(Fr.map(([t,s])=>at(t,s))))}
+const HLMAP={nguc:['chest'],tsau:['tri'],ttruoc:['bi'],vai:['delt'],lung:['lat'],chan:['quad','glute'],bung:['abs']};
+function hlOf(ex){if(ex._hl)return ex._hl;const s=new Set();(ex.g||[]).slice(0,2).forEach(g=>(HLMAP[g]||[]).forEach(x=>s.add(x)));return ex._hl=[...s]}
+function propSvg(ex){let s='';(ex.props||[]).forEach(p=>{if(p.h>=100){s+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="${ex.ropes?'#3a2f22':'#2b3325'}"/><rect x="${p.x}" y="${p.y}" width="${Math.min(2,p.w)}" height="${p.h}" fill="${ex.ropes?'#4a3b2a':'#364030'}"/>`}
+ else if(p.h<=8||p.w<=8){s+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" rx="1" fill="#4a3826"/><rect x="${p.x}" y="${p.y}" width="${p.w}" height="1.6" fill="#5c4630"/>`}
+ else if(p.w<=8){s+=`<rect x="${p.x}" y="${p.y}" width="${p.w}" height="${p.h}" fill="#3a2c1e"/>`}
+ else{s+=`<rect x="${p.x}" y="${p.y+5}" width="${p.w}" height="${p.h-5}" rx="1.5" fill="#3a2f22"/><rect x="${p.x}" y="${p.y}" width="${p.w}" height="8" rx="3" fill="#56606b"/><rect x="${p.x}" y="${p.y}" width="${p.w}" height="2" rx="1" fill="#6b7682"/>`}});return s}
+function sceneSvg(ex){return `<rect x="-5" y="-40" width="210" height="160" fill="#151b11"/><rect x="-5" y="-40" width="210" height="114" fill="#1a2115"/><g stroke="#202a19" stroke-width=".6">${[0,25,50,75,100,125,150,175,200].map(x=>`<line x1="${x}" y1="-40" x2="${x}" y2="74"/>`).join('')}</g><polygon points="-5,74 205,74 205,120 -5,120" fill="#20281a"/><rect x="6" y="105" width="188" height="4.5" rx="1.5" fill="#2c3324"/>`+propSvg(ex)}
+function buildFig(e,box){const svg=el('svg',{viewBox:e.vb||'0 -12 200 122',role:'img','aria-label':'Hình động: '+e.vn});
+ const st=el('g',{},svg);st.innerHTML=sceneSvg(e);const g=el('g',{},svg);box.appendChild(svg);return{ex:e,g,t0:performance.now(),R:{}}}
+function shoeP(f,t,col){const u=vunit(vsub(t,f)),q=vperp(u);const heel=vsub(f,vmul(u,3));return `<path d="${smoothP([vadd(heel,vmul(q,2.6)),vadd(t,vmul(q,1.8)),vadd(t,vmul(u,1.5)),vsub(t,vmul(q,2)),vsub(heel,vmul(q,2.8)),vsub(heel,vmul(u,1.5))])}" fill="${col}"/>`}
+function toeOf(ex,f,k,t){if(t)return t;if(ex.feet)return vadd(f,[9,1]);const d=vunit(vsub(f,k));if(Math.abs(d[1])>.75)return vadd(f,[9*(d[1]>0?1:1),1]);return vadd(f,vadd(vmul(d,6),[0,1.5]))}
+function ellH(c,rx,ry,a){return `<ellipse class="hlm" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" rx="${rx}" ry="${ry}" transform="rotate(${a.toFixed(1)} ${c[0].toFixed(1)} ${c[1].toFixed(1)})" fill="${V2.hot}"/>`}
+function headSvg(n,h,face){const up=vunit(vsub(h,n)),nn=face;const H=h;
+ let s=`<path d="${limbP(n,vadd(n,vmul(up,7)),3.6,3.4,3.3)}" fill="${V2.skinB}"/>`;
+ const at=(a,b)=>vadd(vadd(H,vmul(nn,a)),vmul(up,b));
+ s+=`<path d="${smoothP([at(0,7.4),at(5.6,4.5),at(7.6,-.5),at(6.8,-2.6),at(4.6,-5.2),at(0,-6.4),at(-6.6,-2.2),at(-7,3)])}" fill="${V2.skin}"/>`;
+ s+=`<path d="${smoothP([at(-7.2,1.5),at(-5.2,6.6),at(1,8.2),at(5.4,5.6),at(2.5,4.3),at(-3.5,3)])}" fill="${V2.hair}"/>`;
+ const ear=at(-1.2,0);s+=`<circle cx="${ear[0].toFixed(1)}" cy="${ear[1].toFixed(1)}" r="1.6" fill="${V2.skinB}"/>`;return s}
+function frontBody(ex,P){const sh=8,hp=4.5;const nL=vadd(P.n,[-sh,2]),nR=vadd(P.n,[sh,2]),pL=vadd(P.p,[-hp,0]),pR=vadd(P.p,[hp,0]);
+ const [eL,wL]=ik(nL,P.w,21,21,ex.eb),[eR,wR]=ik(nR,P.w2,21,21,ex.eb2??ex.eb);const [kL,fL]=ik(pL,P.f,25,25,ex.kb),[kR,fR]=ik(pR,P.f2,25,25,ex.kb2??ex.kb);
+ let s=`<ellipse cx="${P.p[0]}" cy="107" rx="${(Math.abs(fR[0]-fL[0])/2+10).toFixed(1)}" ry="2.6" fill="#000" opacity=".35"/>`;
+ [[pL,kL,fL],[pR,kR,fR]].forEach(([p,k,f])=>{s+=`<path d="${limbP(k,f,4.4,4.6,3)}" fill="${V2.skin}"/><path d="${limbP(p,k,6,6.3,4.6)}" fill="${V2.skin}"/><path d="${limbP(p,vlerp(p,k,.55),6.4,6.6,6)}" fill="${V2.shorts}"/>`+shoeP(vadd(f,[0,-1]),vadd(f,[0,2]),V2.shoe)});
+ const T=[vadd(P.n,[-sh-1,1]),vadd(P.n,[sh+1,1]),vadd(P.p,[6.5,-14]),vadd(P.p,[7,0]),vadd(P.p,[-7,0]),vadd(P.p,[-6.5,-14])];
+ s+=`<path d="${smoothP(T)}" fill="${V2.tank}"/><path d="${smoothP([vadd(P.p,[7,-7]),vadd(P.p,[7.2,2]),vadd(P.p,[-7.2,2]),vadd(P.p,[-7,-7])])}" fill="${V2.shorts}"/>`;
+ [[nL,eL,wL],[nR,eR,wR]].forEach(([n,e,w])=>{s+=`<path d="${limbP(n,e,4.2,4.7,3.2)}" fill="${V2.skin}"/><path d="${limbP(e,w,3.3,3.7,2.4)}" fill="${V2.skin}"/><circle cx="${w[0].toFixed(1)}" cy="${w[1].toFixed(1)}" r="2.6" fill="${V2.skin}"/><circle cx="${n[0].toFixed(1)}" cy="${n[1].toFixed(1)}" r="4.6" fill="${V2.skin}"/>`});
+ const h=P.h;s+=`<path d="${limbP(P.n,vadd(P.n,[0,-7]),3.6,3.4,3.3)}" fill="${V2.skinB}"/><ellipse cx="${h[0]}" cy="${h[1]}" rx="6.4" ry="7.6" fill="${V2.skin}"/><path d="M${h[0]-6.6} ${h[1]-1} Q${h[0]-6} ${h[1]-9} ${h[0]} ${h[1]-8.4} Q${h[0]+6} ${h[1]-9} ${h[0]+6.6} ${h[1]-1} Q${h[0]} ${h[1]-5} ${h[0]-6.6} ${h[1]-1}Z" fill="${V2.hair}"/>`;
+ return s}
+function draw(Fg,P){const ex=Fg.ex;if(!Fg.g)return;if(ex.front){Fg.g.innerHTML=frontBody(ex,P);return}
+ const [e1,w1]=ik(P.n,P.w,21,21,ex.eb),[e2,w2]=ik(P.n,P.w2,21,21,ex.eb2??ex.eb);
+ const [k1,f1]=ik(P.p,P.f,25,25,ex.kb),[k2,f2]=ik(P.p,P.f2,25,25,ex.kb2??ex.kb);
+ const ax=vunit(vsub(P.n,P.p)),face=vmul(vperp(ax),ex.flip?-1:1);const L=vlen(vsub(P.n,P.p));
+ const hl=hlOf(ex);let s='';
+ (ex.ropes||[]).forEach(r=>{const pt=v=>v==='w'?w1:v==='f'?f1:v;const a=pt(r.a),b=pt(r.b);const m=vadd(vlerp(a,b,.5),[0,2.5]);s+=`<path d="M${FP(a)} Q${FP(m)} ${FP(b)}" stroke="#e8e2d0" stroke-width="2.4" fill="none" stroke-linecap="round"/>`});
+ const xs=[P.p[0],P.n[0],f1[0],w1[0],P.h[0]];const mn=Math.min(...xs),mx=Math.max(...xs);
+ s=`<ellipse cx="${((mn+mx)/2).toFixed(1)}" cy="107" rx="${((mx-mn)/2+6).toFixed(1)}" ry="2.6" fill="#000" opacity=".35"/>`+s;
+ s+=`<path d="${limbP(k2,f2,4.4,4.9,2.9)}" fill="${V2.skinD}"/>`+shoeP(f2,toeOf(ex,f2,k2,P.t2),V2.shoeB);
+ s+=`<path d="${limbP(P.p,k2,6.6,7.0,4.6)}" fill="${V2.skinD}"/><path d="${limbP(P.p,vlerp(P.p,k2,.58),6.8,7.2,6.2)}" fill="${V2.shortsB}"/>`;
+ s+=`<path d="${limbP(e2,w2,3.4,3.9,2.4)}" fill="${V2.skinD}"/><path d="${limbP(P.n,e2,4.4,4.9,3.3)}" fill="${V2.skinD}"/><circle cx="${w2[0].toFixed(1)}" cy="${w2[1].toFixed(1)}" r="2.6" fill="${V2.skinD}"/>`;
+ s+=`<path d="${torsoP(P.p,P.n,-.06,1.02,ex.flip)}" fill="${V2.tank}"/><path d="${torsoP(P.p,P.n,.55,1.02,ex.flip)}" fill="${V2.tankB}" opacity=".35"/><path d="${torsoP(P.p,P.n,-.06,.24,ex.flip)}" fill="${V2.shorts}"/>`;
+ s+=headSvg(P.n,P.h,face);
+ s+=`<path d="${limbP(k1,f1,4.6,5.2,3.0)}" fill="${V2.skin}"/>`+shoeP(f1,toeOf(ex,f1,k1,P.t),V2.shoe);
+ s+=`<path d="${limbP(P.p,k1,6.8,7.3,4.8)}" fill="${V2.skin}"/><path d="${limbP(P.p,vlerp(P.p,k1,.58),7.0,7.4,6.4)}" fill="${V2.shorts}"/>`;
+ const at=(t,sv)=>vadd(vadd(P.p,vmul(ax,t*L)),vmul(face,sv));const ang=Math.atan2(ax[1],ax[0])*180/Math.PI;
+ if(hl.includes('chest'))s+=ellH(at(.72,4.6),7.5,3.6,ang);
+ if(hl.includes('abs'))s+=ellH(at(.36,3.8),7,3,ang);
+ if(hl.includes('lat'))s+=ellH(at(.6,-4.2),9,3.2,ang);
+ if(hl.includes('glute'))s+=ellH(at(.06,-5.2),5.2,4.2,ang);
+ if(hl.includes('quad')){const m=vlerp(P.p,k1,.55);const a2=Math.atan2(k1[1]-P.p[1],k1[0]-P.p[0])*180/Math.PI;s+=ellH(m,10,3.8,a2)}
+ s+=`<path d="${limbP(P.n,e1,4.6,5.2,3.4)}" fill="${V2.skin}"/><path d="${limbP(e1,w1,3.5,4.0,2.5)}" fill="${V2.skin}"/><circle cx="${w1[0].toFixed(1)}" cy="${w1[1].toFixed(1)}" r="2.8" fill="${V2.skin}"/><circle cx="${P.n[0].toFixed(1)}" cy="${P.n[1].toFixed(1)}" r="5.4" fill="${V2.skin}"/>`;
+ if(hl.includes('tri')||hl.includes('bi')){const ua=Math.atan2(e1[1]-P.n[1],e1[0]-P.n[0])*180/Math.PI;s+=ellH(vlerp(P.n,e1,.5),7.5,3.3,ua)}
+ if(hl.includes('delt'))s+=`<circle class="hlm" cx="${P.n[0].toFixed(1)}" cy="${P.n[1].toFixed(1)}" r="4.8" fill="${V2.hot}"/>`;
+ Fg.g.innerHTML=s}
+let _lastT=0;
+function loop(ts){if(ts-_lastT>32){_lastT=ts;active.forEach(F=>draw(F,poseAt(F.ex,ts-F.t0)))}requestAnimationFrame(loop)}
+
+['tablerow','tablerow2'].forEach(id=>{const e=EX.find(x=>x.id===id);if(e)e.flip=1});
+const BYID={};EX.forEach(e=>{BYID[e.id]=e;prep(e)});
+
+/* ===== PROGRAM DESIGN ===== */
+const LAD={
+ push:{n:'Đẩy · Ngực',ic:'💥',d:'Ngực, tay sau, vai trước',rest:90,steps:[
+  {ex:'wallpush',r:[10,20]},{ex:'incline',r:[8,15]},{ex:'kneelpush',r:[8,15]},{ex:'pushup',r:[8,15]},{ex:'diamond',r:[8,12]},{ex:'decline',r:[8,15]},{ex:'pseudo',r:[6,10]}]},
+ shoulder:{n:'Vai',ic:'🛡️',d:'Vai, tay sau',rest:90,steps:[
+  {ex:'pike',nm:'Chữ V biên độ ngắn',r:[5,8]},{ex:'pike',r:[6,10]},{ex:'pike',nm:'Chữ V chân gác giường',r:[5,8],note:'Mũi chân gác lên mép giường, hông cao.'},{ex:'pike',nm:'Chữ V chân gác giường, hạ 3 giây',r:[6,10]}]},
+ pull:{n:'Kéo · Lưng xô',ic:'🪢',d:'Lưng, xô, tay trước (không xà)',rest:90,steps:[
+  {ex:'doorrow',nm:'Kéo khăn qua cửa (đứng gần thẳng)',r:[8,15]},{ex:'doorrow',nm:'Kéo khăn qua cửa (ngả sâu)',r:[8,15]},{ex:'tablerow',nm:'Kéo gầm bàn (co gối)',r:[6,12]},{ex:'tablerow2',r:[6,12]},{ex:'doorrow',nm:'Kéo khăn 1 tay',r:[6,10],per:'/tay'},{ex:'tablerow2',nm:'Kéo gầm bàn chân gác ghế, giữ 2 giây',r:[6,10]}]},
+ legs:{n:'Chân · Mông',ic:'🦵',d:'Đùi, mông',rest:75,steps:[
+  {ex:'boxsquat',r:[10,20]},{ex:'squat',r:[12,25]},{ex:'lunge',r:[8,12],per:'/chân'},{ex:'bulgarian',r:[8,12],per:'/chân'},{ex:'bulgarian',nm:'Bulgarian nhịp chậm 3-1-1',r:[8,12],per:'/chân'}]},
+ core:{n:'Cơ lõi',ic:'🧱',d:'Bụng sâu, chống xoay',rest:45,steps:[
+  {ex:'kneeplank',r:[20,40],u:'s'},{ex:'plank',r:[30,60],u:'s'},{ex:'shouldertap',r:[12,24],per:' (tổng)'},{ex:'hollow',r:[15,40],u:'s'}]}
+};
+const BR_ORDER=['push','shoulder','pull','legs','core'];
+const ACC={
+ dips:{ex:'dips',nm:'Chống mép giường (co gối)',r:[8,15],rest:60},
+ tricep:{ex:'dips',nm:'Chống mép giường',r:[10,15],rest:60},
+ bridge:{ex:'bridge',r:[12,15],rest:45},
+ calf:{ex:'calf',r:[15,20],rest:45},
+ pulldown:{ex:'pulldown',r:[10,12],rest:45},
+ curl:{ex:'towelcurl',nm:'Cuốn tay bằng khăn / balo',r:[8,12],rest:60},
+ superman:{ex:'superman',r:[10,12],rest:45},
+ flutter:{ex:'flutter',r:[16,30],rest:45},
+ crunch:{ex:'crunch',r:[12,15],rest:45}
+};
+const SESS={
+ A:{n:'Đẩy + Chân',full:'Buổi A — Đẩy + Chân',items:[['L','push'],['L','shoulder'],['L','legs'],['A','dips'],['A','bridge'],['A','calf']]},
+ B:{n:'Kéo + Cơ lõi',full:'Buổi B — Kéo + Cơ lõi',items:[['L','pull'],['A','pulldown'],['A','curl'],['A','superman'],['L','core'],['A','flutter']]},
+ C:{n:'Cardio quân đội',full:'Buổi C — Cardio quân đội',circuit:['stepjack','squat','mountain','@push','march','burpee','plank']},
+ S:{n:'Nhiệm vụ 10 phút',full:'Nhiệm vụ nhanh 10 phút',circuit:['@push','@legs','@pull','@core','mountain'],fixed:{w:40,r:20,n:2,rb:60}}
+};
+const SCHED={full:['A','B','C','A','B','C','R'],busy:['A','R','B','R','C','R','R']}; // Mon..Sun
+const RANKS=[[0,'Tân binh','·'],[3,'Binh nhì','I'],[8,'Binh nhất','II'],[15,'Hạ sĩ','III'],[24,'Trung sĩ','IV'],[36,'Thượng sĩ','V'],[50,'Thiếu úy','★'],[65,'Trung úy','★★'],[80,'Thượng úy','★★★'],[100,'Đại úy','✪']];
+const WARM=[['2 phút','Xoay khớp: cổ, vai, cổ tay, hông, gối, cổ chân'],['1 phút','Bước dang tay chân'],['5 lần','Sâu đo (inchworm)'],['10 lần','Squat nhẹ'],['8 lần','Hít đất vào tường hoặc nghiêng']];
+const COOL=[['30 giây','Giãn ngực ở khung cửa'],['30 giây/bên','Giãn vai chéo'],['30 giây','Tư thế em bé'],['30 giây/bên','Giãn cơ gập hông (quỳ 1 gối)'],['30 giây/bên','Giãn đùi sau'],['30 giây','Rắn hổ mang']];
+
+/* ===== STATE ===== */
+const KEY='cqd_app_v1';let ST;
+function load(){try{ST=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){ST=null}if(!ST)ST={v:1}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+load();
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const dow=d=>(d.getDay()+6)%7; // Mon=0
+const DN=['T2','T3','T4','T5','T6','T7','CN'];
+function weekNo(){if(!ST.start)return 1;const s=new Date(ST.start+'T00:00:00'),t=new Date();t.setHours(0,0,0,0);return Math.floor((t-s)/864e5/7)+1}
+function phase(){const w=weekNo();return w<=4?1:w<=8?2:3}
+function deload(){const w=weekNo();return w===4||w===8}
+function schedFor(d){return (SCHED[ST.mode||'full'])[dow(d)]}
+function logsOn(d){return (ST.logs||[]).filter(l=>l.d===d)}
+function rank(){const n=(ST.logs||[]).length;let r=RANKS[0],nx=null;for(let i=0;i<RANKS.length;i++){if(n>=RANKS[i][0]){r=RANKS[i];nx=RANKS[i+1]||null}}return{r,nx,n}}
+function streak(){let c=0;const d=new Date();for(let i=0;i<400;i++){const k=ymd(d);const has=logsOn(k).length>0;if(has)c++;else if(i===0){}else if(schedFor(d)==='R'){}else break;d.setDate(d.getDate()-1)}return c}
+function stepOf(br){const L=LAD[br];const s=(ST.lv&&ST.lv[br])||{i:0,h:0,m:0};const i=Math.min(s.i,L.steps.length-1);return{st:L.steps[i],i,h:s.h||0,m:s.m||0}}
+function exName(o){return o.nm||BYID[o.ex].vn}
+function unitTxt(o){return o.u==='s'?'giây':'lần'}
+function setsFor(kind){const p=phase();let n=kind==='L'?(p===1?3:4):(p===1?2:3);if(deload())n=Math.max(2,n-1);return n}
+function circuitCfg(){if(ST.caution)return{w:30,r:30,n:Math.min(3,phase()+1),rb:120};return [null,{w:30,r:30,n:2,rb:120},{w:40,r:20,n:3,rb:90},{w:45,r:15,n:4,rb:60}][phase()]}
+function buildSession(t){
+ const S=SESS[t];
+ if(S.circuit){const cfg=S.fixed||circuitCfg();const items=S.circuit.map(k=>{if(k[0]==='@'){const so=stepOf(k.slice(1));return{ex:so.st.ex,nm:exName(so.st)}}
+   let id=k;if(id==='burpee'&&ST.caution)id='march';const e=BYID[id];let nm=e.vn;if(id==='burpee')nm=phase()===3?'Burpee (bật nhảy nếu sàn cho phép)':'Burpee bước, không nhảy';return{ex:id,nm}});
+  return{t,circuit:true,cfg,items}}
+ const items=S.items.map(([k,key])=>{if(k==='L'){const so=stepOf(key);const L=LAD[key];return{kind:'L',br:key,ex:so.st.ex,nm:exName(so.st),r:so.st.r,u:so.st.u,per:so.st.per||'',sets:setsFor('L'),rest:L.rest,lvl:so.i+1,note:so.st.note}}
+  let a=ACC[key];if(key==='dips'&&phase()>1)a=ACC.tricep;if(key==='flutter'&&phase()===1)a=ACC.crunch;return{kind:'A',ex:a.ex,nm:a.nm||BYID[a.ex].vn,r:a.r,u:a.u,per:a.per||'',sets:setsFor('A'),rest:a.rest}});
+ return{t,items}}
+function estMin(s){if(s.circuit){const c=s.cfg;return Math.round(((c.w+c.r)*s.items.length*c.n+c.rb*(c.n-1))/60)+10}let sec=0;s.items.forEach(i=>{sec+=i.sets*(i.u==='s'?i.r[1]:i.r[1]*3.5)+(i.sets-1)*i.rest+40});return Math.round(sec/60)+11}
+
+/* ===== MINI FIG (static) ===== */
+function miniFig(id,box){const e=BYID[id];if(!e)return;const F=buildFig(e,box);draw(F,e._P[e._P.length>1?1:0])}
+let libIO=null;
+function liveFig(id,box){const e=BYID[id];const F=buildFig(e,box);draw(F,e._P[0]);const fig=box;fig._F=F;if(!RM){if(libIO)libIO.observe(fig);else active.add(F)}return F}
+
+/* ===== UI ROUTER ===== */
+let TAB='home';
+function show(t){TAB=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));active.clear();render();window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+function topbar(){const {r}=rank();return `<div class="top"><div class="wrap"><span class="logo">CALISTHENICS <b>QĐ</b></span><span class="rankchip"><span class="ins">${r[2]}</span>${r[1]}</span><span class="streak">🔥 ${streak()}</span></div></div>`}
+function render(){const A=$('#app');
+ if(!ST.onb){$('#tabs').classList.add('hide');A.innerHTML=onboard();bindOnboard();return}
+ $('#tabs').classList.remove('hide');
+ if(libIO)libIO.disconnect();
+ libIO='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(en=>{const F=en.target._F;if(!F)return;if(en.isIntersecting&&!RM)active.add(F);else active.delete(F)}),{rootMargin:'60px'}):null;
+ A.innerHTML=topbar()+'<div class="wrap" id="view"></div>';
+ ({home:vHome,path:vPath,lib:vLib,prog:vProg,set:vSet})[TAB]();
+}
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+
+/* ===== ONBOARDING ===== */
+let OB={step:0,par:[],a:{}};
+const PARQ=['Bác sĩ từng nói anh có bệnh tim hoặc huyết áp cao?','Anh có bị đau ngực khi vận động hoặc lúc nghỉ?','Anh từng chóng mặt mất thăng bằng hoặc ngất trong 12 tháng qua?','Anh có bệnh xương khớp (cột sống, vai, gối) có thể nặng hơn khi tập?','Anh đang dùng thuốc điều trị huyết áp hoặc tim mạch?','Có lý do nào khác bác sĩ dặn hạn chế vận động?'];
+const ASK=[
+ ['push','Hít đất chuẩn (thân thẳng, ngực gần chạm sàn), anh làm được bao nhiêu lần liên tục?',[['Chưa làm được',0],['1–7',2],['8–20',3],['21–35',4],['Trên 35',5]]],
+ ['pull','Anh đã từng kéo xà / kéo người dưới bàn chưa?',[['Chưa bao giờ',0],['Có, kéo được vài lần',1],['Kéo người gầm bàn 10+ lần',2]]],
+ ['legs','Squat tay không (ngồi đến đùi song song sàn) được bao nhiêu lần liên tục?',[['Dưới 10',0],['10–30',1],['Trên 30',2]]],
+ ['core','Plank cẳng tay giữ được bao lâu?',[['Dưới 20 giây',0],['20–60 giây',1],['Trên 60 giây',2]]]
+];
+function onboard(){const s=OB.step;
+ if(s===0)return `<div class="wrap ob"><div class="mission"><div class="tag">MILITARY CALISTHENICS · KHÔNG DỤNG CỤ</div><h2>Calisthenics<br>Quân Đội</h2><p class="meta" style="font-size:15px;margin:10px 0 0">Huấn luyện viên riêng trong túi anh. Mỗi ngày một nhiệm vụ, tự lên cấp khi anh đủ mạnh. Tập ở nhà, phòng ngủ, công viên. Chỉ cần sàn 2×2 m, một chiếc khăn tắm, mép giường và một cái bàn chắc.</p></div>
+  <div class="card" style="margin-top:14px"><div class="lbl">Thiết lập 2 phút</div><ol style="margin:0;padding-left:20px"><li>Kiểm tra sức khỏe nhanh</li><li>Kiểm tra đầu vào để xếp cấp</li><li>Chọn lịch tập</li></ol></div>
+  <button class="btn big gold" style="margin-top:16px" data-go="1">Nhập ngũ →</button><p class="muted" style="text-align:center;font-size:12px;margin-top:10px">Dữ liệu chỉ lưu trên máy này. Tác giả: Steve Anh</p></div>`;
+ if(s===1)return `<div class="wrap ob"><div class="lbl">Bước 1/3 · Sức khỏe</div><div class="h2" style="margin-bottom:12px">Khám tuyển nhanh</div>
+  ${PARQ.map((q,i)=>`<div class="q"><p>${q}</p><div class="opts"><button class="opt ${OB.par[i]===1?'on':''}" data-pq="${i}" data-v="1">Có</button><button class="opt ${OB.par[i]===0?'on':''}" data-pq="${i}" data-v="0">Không</button></div></div>`).join('')}
+  <button class="btn big gold" data-go="2" ${OB.par.filter(v=>v!==undefined).length<PARQ.length?'disabled style="opacity:.5"':''}>Tiếp →</button></div>`;
+ if(s===2){const caution=OB.par.includes(1);return `<div class="wrap ob">${caution?`<div class="callout hot" style="margin-bottom:14px"><b>Anh nên gặp bác sĩ trước khi tập cường độ cao.</b> App sẽ bật <b>chế độ thận trọng</b>: bỏ bài bật nhảy, cardio nhẹ hơn và nghỉ dài hơn. Dừng ngay nếu đau ngực, chóng mặt, khó thở bất thường.</div>`:''}
+  <div class="lbl">Bước 2/3 · Kiểm tra đầu vào</div><div class="h2" style="margin-bottom:12px">Xếp cấp</div>
+  ${ASK.map(([k,q,opts])=>`<div class="q"><p>${q}</p><div class="opts">${opts.map(([t,v])=>`<button class="opt ${OB.a[k]===v?'on':''}" data-ak="${k}" data-v="${v}">${t}</button>`).join('')}</div></div>`).join('')}
+  <p class="muted" style="font-size:12.5px">Không chắc thì chọn mức thấp hơn. Bắt đầu dễ một chút, lên cấp nhanh, an toàn hơn nhiều.</p>
+  <button class="btn big gold" data-go="3" ${Object.keys(OB.a).length<ASK.length?'disabled style="opacity:.5"':''}>Tiếp →</button></div>`}
+ if(s===3){const d=new Date();d.setDate(d.getDate()-dow(d));return `<div class="wrap ob"><div class="lbl">Bước 3/3 · Lịch</div><div class="h2" style="margin-bottom:12px">Chọn lịch huấn luyện</div>
+  <div class="q"><p>Số buổi mỗi tuần</p><div class="opts"><button class="opt ${OB.mode!=='busy'?'on':''}" data-mode="full">6 buổi (chuẩn)</button><button class="opt ${OB.mode==='busy'?'on':''}" data-mode="busy">3 buổi (bận)</button></div>
+  <p class="muted" style="font-size:12.5px;margin:8px 0 0">6 buổi: T2 A · T3 B · T4 C · T5 A · T6 B · T7 C · CN nghỉ.<br>3 buổi: T2 A · T4 B · T6 C.</p></div>
+  <div class="q"><p>Ngày bắt đầu tuần 1</p><input type="date" id="obStart" value="${OB.start||ymd(d)}"></div>
+  <div class="callout ok">Giờ tốt nhất: sáng 5:45–6:30 trước giờ làm, hoặc tối cách bữa ăn 1,5–2 giờ và trước giờ ngủ 2 giờ.</div>
+  <button class="btn big gold" style="margin-top:14px" data-go="done">Hoàn tất nhập ngũ 🎖</button></div>`}
+}
+function bindOnboard(){const A=$('#app');
+ A.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const g=b.dataset.go;
+  if(g==='done'){ST.onb=1;ST.caution=OB.par.includes(1)?1:0;ST.mode=OB.mode||'full';ST.start=($('#obStart')||{}).value||today();ST.lv={};
+   ST.lv.push={i:OB.a.push,h:0,m:0};
+   ST.lv.pull={i:OB.a.pull,h:0,m:0};ST.lv.legs={i:OB.a.legs,h:0,m:0};ST.lv.core={i:OB.a.core,h:0,m:0};
+   ST.lv.shoulder={i:OB.a.push>=3?1:0,h:0,m:0};
+   ST.logs=[];ST.body=[];ST.sound=1;save();TAB='home';render();toast('Chào mừng tân binh!');return}
+  OB.step=+g;render()});
+ A.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{OB.par[+b.dataset.pq]=+b.dataset.v;render()});
+ A.querySelectorAll('[data-ak]').forEach(b=>b.onclick=()=>{OB.a[b.dataset.ak]=+b.dataset.v;render()});
+ A.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{OB.start=($('#obStart')||{}).value;OB.mode=b.dataset.mode;render()});
+}
+
+/* ===== HOME ===== */
+let pick=null;
+function vHome(){const V=$('#view');const d=new Date();const tdy=schedFor(d);const t=pick||tdy;const done=logsOn(today());
+ const w=weekNo();const p=phase();
+ let html='';
+ if(w<1)html+=`<div class="callout" style="margin:14px 0">Lộ trình bắt đầu ngày ${ST.start}. Hôm nay anh có thể tập thử bất kỳ buổi nào.</div>`;
+ if(w>12)html+=`<div class="callout ok" style="margin:14px 0">🎖 Anh đã đi hết 12 tuần. Lộ trình vẫn tiếp tục ở giai đoạn 3 với các bậc khó hơn. Có thể đặt lại ngày bắt đầu trong Cài đặt.</div>`;
+ if(t==='R'){html+=`<div class="mission" style="margin-top:14px"><div class="tag">TUẦN ${Math.max(1,w)} · ${DN[dow(d)]}</div><h2>Ngày hồi phục</h2><p class="meta">Cơ lớn lên trong lúc nghỉ. Đi bộ nhẹ 20–30 phút, giãn cơ, ngủ đủ 7–8 giờ.</p>
+  <div class="alt"><button class="btn sm ghost" data-pick="S">⚡ Nhiệm vụ 10 phút</button><button class="btn sm ghost" data-pick="A">Buổi A</button><button class="btn sm ghost" data-pick="B">Buổi B</button><button class="btn sm ghost" data-pick="C">Buổi C</button></div></div>`}
+ else{const s=buildSession(t);
+  html+=`<div class="mission" style="margin-top:14px"><div class="tag">${pick&&pick!==tdy?'BUỔI ĐỔI':'NHIỆM VỤ HÔM NAY'} · TUẦN ${Math.max(1,Math.min(w,12))} · GĐ${p}${deload()?' · GIẢM TẢI':''}</div>
+  <h2>${SESS[t].full}</h2><div class="meta">≈ ${estMin(s)} phút gồm khởi động và giãn cơ${s.circuit?` · ${s.cfg.w}s làm / ${s.cfg.r}s nghỉ × ${s.cfg.n} vòng`:''}</div>
+  <ul class="exlist">${s.items.map((it,i)=>`<li data-ex="${it.ex}"><div class="mini" id="mini${i}"></div><div class="nm">${esc(it.nm)}<small>${it.kind==='L'?`${LAD[it.br].n} · Cấp ${it.lvl}`:(s.circuit?'Vòng tròn':'Phụ trợ')}</small></div><div class="sr">${s.circuit?s.cfg.w+'s':`${it.sets} × ${it.r[0]}–${it.r[1]}`}<small>${s.circuit?'':unitTxt(it)+it.per}</small></div></li>`).join('')}</ul>
+  ${done.length?`<div class="callout ok" style="margin-bottom:10px">✓ Hôm nay anh đã hoàn thành ${done.map(l=>SESS[l.t].n).join(', ')}. Tập thêm là tùy chọn.</div>`:''}
+  <button class="btn big hot" id="go">▶ BẮT ĐẦU NHIỆM VỤ</button>
+  <div class="alt">${t!=='S'?'<button class="btn sm ghost" data-pick="S">⚡ Bận? 10 phút</button>':''}${['A','B','C'].filter(x=>x!==t).map(x=>`<button class="btn sm ghost" data-pick="${x}">Đổi sang ${x}</button>`).join('')}${pick?'<button class="btn sm ghost" data-pick="">↺ Theo lịch</button>':''}</div></div>`;
+ }
+ // week strip
+ const mon=new Date();mon.setDate(mon.getDate()-dow(mon));
+ html+=`<div class="sec"><div class="row"><div class="lbl" style="margin:0">Tuần này</div><span class="sp"></span><span class="muted" style="font-size:12px">${ST.mode==='busy'?'Lịch 3 buổi':'Lịch 6 buổi'}</span></div><div class="weekstrip">${[0,1,2,3,4,5,6].map(i=>{const dd=new Date(mon);dd.setDate(mon.getDate()+i);const k=ymd(dd);const sc=schedFor(dd);return `<div class="wd ${sc} ${logsOn(k).length?'done':''} ${k===today()?'today':''}"><b>${DN[i]}</b><span>${sc==='R'?'–':sc}</span></div>`}).join('')}</div></div>`;
+ const {r,nx,n}=rank();
+ html+=`<div class="stats"><div class="stat"><b>${n}</b><span>buổi đã tập</span></div><div class="stat"><b>🔥${streak()}</b><span>chuỗi ngày</span></div><div class="stat"><b style="font-size:18px">${r[1]}</b><span>${nx?`còn ${nx[0]-n} buổi lên ${nx[1]}`:'cấp cao nhất'}</span></div></div>`;
+ html+=`<div class="card" style="margin-top:12px"><div class="lbl">Lời huấn luyện viên</div><p style="margin:0">${tip()}</p></div><div style="height:10px"></div>`;
+ V.innerHTML=html;
+ V.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{pick=b.dataset.pick||null;render()});
+ V.querySelectorAll('.exlist li').forEach((li,i)=>{miniFig(li.dataset.ex,li.querySelector('.mini'));li.onclick=()=>openEx(li.dataset.ex)});
+ const g=$('#go');if(g)g.onclick=()=>startPlayer(buildSession(t));
+}
+const TIPS=['Mỗi hiệp dừng khi còn sức làm thêm 1–3 lần. Kỹ thuật đẹp quan trọng hơn số lần.','Hạ người 2–3 giây, đẩy lên 1 giây. Thở ra khi dùng lực.','Ê ẩm cơ 1–2 ngày sau tập là bình thường. Đau nhói ở khớp thì dừng bài đó.','Bụng nhỏ đi nhờ ăn uống và vận động cả ngày, không nhờ gập bụng. Ăn đủ đạm: khoảng 1,6 g/kg/ngày.','Ngồi máy 60–90 phút thì đứng dậy 2 phút: 10 squat hoặc giãn ngực ở khung cửa.','Ngủ 7–8 giờ. Thiếu ngủ thì sức mạnh và khả năng giảm mỡ đều giảm.','Tuần 4 và 8 là tuần giảm tải: ít hiệp hơn để cơ thể hồi phục rồi bứt lên.','Quy tắc lên cấp: 2 buổi liên tiếp đạt mức cao nhất ở mọi hiệp là lên bậc mới.'];
+function tip(){const i=(new Date().getDate()+(ST.logs||[]).length)%TIPS.length;return TIPS[i]}
+
+/* ===== EXERCISE SHEET ===== */
+function openEx(id,o){const e=BYID[id];const S=$('#sheet');S.classList.remove('hide');
+ S.innerHTML=`<div class="in"><button class="x" id="sx">✕</button><div class="fig" id="sfig"></div><div class="body"><div class="h2">${esc(o&&o.nm||e.vn)}</div><div class="muted" style="margin-top:-6px;font-size:12.5px">${esc(e.en)}</div>
+ <div>${e.g.map(x=>`<span class="pill hot">${G[x]}</span>`).join('')}</div>
+ ${o&&o.note?`<div class="callout">${esc(o.note)}</div>`:''}
+ <div><div class="lbl">Tác dụng</div>${esc(e.ben)}</div>
+ <div><div class="lbl">Cách làm</div><ol>${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+ <div><div class="lbl">Lỗi hay gặp</div><span class="muted">${esc(e.err)}</span></div>
+ <div class="two"><div><div class="lbl" style="color:var(--khaki)">↓ Dễ hơn</div>${esc(e.easy)}</div><div><div class="lbl" style="color:var(--khaki)">↑ Khó hơn</div>${esc(e.hard)}</div></div>
+ ${e.safe?`<div class="callout">⚠️ ${esc(e.safe)}</div>`:''}
+ <a class="btn ghost" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">▶ Xem video mẫu (cần mạng)</a></div></div>`;
+ const F=buildFig(e,$('#sfig'));draw(F,e._P[0]);if(!RM)active.add(F);
+ const close=()=>{active.delete(F);S.classList.add('hide');S.innerHTML=''};$('#sx').onclick=close;S.onclick=ev=>{if(ev.target===S)close()};
+}
+
+/* ===== PATH ===== */
+function vPath(){const V=$('#view');
+ V.innerHTML=`<div class="sec"><div class="h2">Lộ trình thăng cấp</div><p class="muted" style="margin:4px 0 0;font-size:13.5px">Mỗi nhánh là một chuỗi bậc từ dễ đến khó. <b style="color:var(--gold)">2 buổi liên tiếp</b> đạt mức cao nhất ở mọi hiệp → app đề nghị lên bậc. 2 buổi liên tiếp không đạt mức thấp nhất → đề nghị lùi bậc.</p></div>
+ ${BR_ORDER.map(br=>{const L=LAD[br];const so=stepOf(br);return `<div class="card br"><header><span class="ic">${L.ic}</span><h3>${L.n}<small>${L.d} · Bậc ${so.i+1}/${L.steps.length}</small></h3></header>
+ <ul class="steps">${L.steps.map((s,i)=>`<li class="${i<so.i?'done':i===so.i?'cur':'lock'}"><button data-ex="${s.ex}" data-br="${br}" data-i="${i}">${i<so.i?'✓ ':i>so.i?'🔒 ':'★ '}${esc(exName(s))}</button><small>${s.r[0]}–${s.r[1]} ${unitTxt(s)}${s.per||''}</small>${i===so.i?`<div class="prog2"><i class="${so.h>=1?'on':''}"></i><i class="${so.h>=2?'on':''}"></i></div>`:''}</li>`).join('')}</ul></div>`}).join('')}
+ <p class="muted" style="font-size:12px;text-align:center">Chạm vào bài để xem cách làm. Muốn chỉnh bậc bằng tay: Cài đặt → Chỉnh bậc.</p>`;
+ V.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>{const s=LAD[b.dataset.br].steps[+b.dataset.i];openEx(s.ex,s)});
+}
+
+/* ===== LIBRARY ===== */
+let LQ='',LG='all';
+function vLib(){const V=$('#view');active.clear();
+ V.innerHTML=`<div class="sec" style="padding-bottom:0"><div class="h2">Kho bài tập</div></div><div class="search"><span>🔎</span><input id="lq" type="search" placeholder="Tìm: hít đất, xô, tay trước, bụng…" value="${esc(LQ)}"><span class="muted" id="lc" style="font-size:12px"></span></div>
+ <div class="chips">${[['all','Tất cả']].concat(Object.entries(G)).map(([k,v])=>`<button class="chip ${LG===k?'on':''}" data-g="${k}">${v}</button>`).join('')}</div><div class="lib" id="lgrid"></div><div style="height:10px"></div>`;
+ const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+ const grid=$('#lgrid');
+ const list=EX.filter(e=>(LG==='all'||e.g.includes(LG))&&norm(LQ).trim().split(/\s+/).filter(Boolean).every(w=>norm([e.vn,e.en,e.g.map(x=>G[x]).join(' ')].join(' ')).includes(w)));
+ $('#lc').textContent=list.length+' bài';
+ list.forEach(e=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<div class="fig"></div><div class="t">${esc(e.vn)}<small>${'★'.repeat(e.lv)} · ${e.g.map(x=>G[x]).slice(0,2).join(', ')}</small></div>`;grid.appendChild(b);liveFig(e.id,b.querySelector('.fig'));b.onclick=()=>openEx(e.id)});
+ $('#lq').oninput=ev=>{LQ=ev.target.value;const pos=ev.target.selectionStart;vLib();const q=$('#lq');q.focus();try{q.setSelectionRange(pos,pos)}catch(e){}};
+ V.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{LG=b.dataset.g;vLib()});
+}
+
+/* ===== PROGRESS ===== */
+function spark(vals,col){if(vals.length<2)return '<p class="muted" style="font-size:12.5px;margin:6px 0 0">Cần ít nhất 2 buổi để vẽ biểu đồ.</p>';const mx=Math.max(...vals),mn=Math.min(...vals);const W=300,H=60;const pts=vals.map((v,i)=>[i/(vals.length-1)*(W-10)+5,H-6-(mx===mn?0.5:(v-mn)/(mx-mn))*(H-14)]);
+ return `<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><polyline fill="none" stroke="${col}" stroke-width="2.5" stroke-linejoin="round" points="${pts.map(p=>p.map(x=>x.toFixed(1)).join(',')).join(' ')}"/>${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3" fill="${col}"/>`).join('')}</svg><div class="row muted" style="font-size:11.5px"><span>${mn}</span><span class="sp"></span><span>cao nhất ${mx}</span></div>`}
+function vProg(){const V=$('#view');const logs=ST.logs||[];const {r,nx,n}=rank();
+ // heatmap 12 weeks
+ const mon=new Date();mon.setDate(mon.getDate()-dow(mon)-7*11);let cells='';
+ for(let d=0;d<7;d++)for(let w=0;w<12;w++){const dd=new Date(mon);dd.setDate(mon.getDate()+w*7+d);const k=ymd(dd);const c=logsOn(k).length;cells+=`<i class="${c>1?'l2':c?'l1':''} ${dd>new Date()?'fut':''}" title="${k}"></i>`}
+ const totalMin=Math.round(logs.reduce((a,l)=>a+(l.dur||0),0)/60);
+ const brCards=['push','pull','legs','core'].map(br=>{const vals=logs.filter(l=>l.items&&l.items.some(i=>i.br===br)).slice(-12).map(l=>{const it=l.items.find(i=>i.br===br);return (it.sets||[]).reduce((a,b)=>a+(+b||0),0)});const so=stepOf(br);
+  return `<div class="card"><div class="row"><b>${LAD[br].ic} ${LAD[br].n}</b><span class="sp"></span><span class="pill gold">Bậc ${so.i+1}</span></div><div class="muted" style="font-size:12.5px">${esc(exName(so.st))} · tổng ${unitTxt(so.st)} mỗi buổi</div>${spark(vals,'#e9b949')}</div>`}).join('');
+ const body=ST.body||[];
+ V.innerHTML=`<div class="sec" style="padding-bottom:8px"><div class="h2">Hồ sơ chiến sĩ</div></div>
+ <div class="mission"><div class="tag">CẤP BẬC</div><h2>${r[2]} ${r[1]}</h2><div class="meta">${n} buổi · ${totalMin} phút · chuỗi 🔥${streak()} ngày</div>
+ <div class="pl-bar" style="margin-top:10px;border-radius:9px;overflow:hidden"><i style="width:${nx?Math.round((n-r[0])/(nx[0]-r[0])*100):100}%"></i></div><div class="meta" style="margin-top:4px">${nx?`Còn ${nx[0]-n} buổi để lên ${nx[1]}`:'Cấp cao nhất. Giữ phong độ!'}</div></div>
+ <div class="card" style="margin-top:12px"><div class="lbl">12 tuần gần nhất</div><div class="heat">${cells}</div><div class="muted" style="font-size:11.5px;margin-top:6px">Mỗi cột là một tuần (T2 trên cùng). Ô xanh = có tập.</div></div>
+ ${brCards}
+ <div class="card"><div class="lbl">Cân nặng &amp; vòng bụng</div>
+  <div class="two" style="margin-bottom:8px"><label class="field" style="margin:0">Cân nặng (kg)<input type="number" step="0.1" inputmode="decimal" id="bw"></label><label class="field" style="margin:0">Vòng bụng ngang rốn (cm)<input type="number" step="0.5" inputmode="decimal" id="bwa"></label></div>
+  <button class="btn sm" id="bsave">Lưu số đo hôm nay</button>
+  ${body.length?`<div style="margin-top:10px"><div class="muted" style="font-size:12.5px">Vòng bụng (cm)</div>${spark(body.filter(b=>b.wa).map(b=>+b.wa),'#7fc4ff')}<div class="muted" style="font-size:12.5px;margin-top:6px">Cân nặng (kg)</div>${spark(body.filter(b=>b.w).map(b=>+b.w),'#9bd16a')}</div>`:'<p class="muted" style="font-size:12.5px;margin:8px 0 0">Đo mỗi tuần một lần, buổi sáng trước khi ăn. Vòng bụng đáng tin hơn cân nặng.</p>'}</div>
+ <div class="card"><div class="lbl">Nhật ký</div>${logs.length?`<ul class="hist">${logs.slice().reverse().slice(0,30).map(l=>`<li><b>${l.t}</b><div><div>${l.d} · ${SESS[l.t].n} · ${Math.round((l.dur||0)/60)} phút</div><div class="muted" style="font-size:12px">${(l.items||[]).filter(i=>i.sets).map(i=>`${esc(i.nm)}: ${i.sets.join('/')}`).join(' · ')||(l.rounds?`${l.rounds} vòng`:'')}${(l.lvup||[]).length?` · 🎖 ${l.lvup.join(', ')}`:''}</div></div></li>`).join('')}</ul>`:'<p class="muted" style="margin:0">Chưa có buổi nào. Nhiệm vụ đầu tiên đang chờ anh!</p>'}</div><div style="height:10px"></div>`;
+ $('#bsave').onclick=()=>{const w=$('#bw').value,wa=$('#bwa').value;if(!w&&!wa)return toast('Nhập ít nhất một số đo');ST.body=(ST.body||[]).filter(b=>b.d!==today());ST.body.push({d:today(),w:w||'',wa:wa||''});save();toast('Đã lưu số đo');vProg()};
+}
+
+/* ===== SETTINGS ===== */
+function vSet(){const V=$('#view');
+ V.innerHTML=`<div class="sec" style="padding-bottom:8px"><div class="h2">Cài đặt</div></div>
+ <div class="card"><div class="lbl">Lịch</div>
+  <div class="toggle"><span>Số buổi mỗi tuần</span><select id="smode" style="width:auto"><option value="full" ${ST.mode!=='busy'?'selected':''}>6 buổi</option><option value="busy" ${ST.mode==='busy'?'selected':''}>3 buổi</option></select></div>
+  <label class="field" style="margin-top:10px">Ngày bắt đầu tuần 1<input type="date" id="sstart" value="${ST.start||''}"></label>
+  <div class="toggle"><span>Âm thanh bíp</span><input type="checkbox" id="ssound" ${ST.sound!==0?'checked':''}></div>
+  <div class="toggle" style="border:0"><span>Chế độ thận trọng<br><small class="muted">Bỏ bài bật nhảy, cardio nhẹ hơn</small></span><input type="checkbox" id="scaut" ${ST.caution?'checked':''}></div></div>
+ <div class="card"><div class="lbl">Chỉnh bậc bằng tay</div>${BR_ORDER.map(br=>`<div class="toggle"><span>${LAD[br].ic} ${LAD[br].n}</span><select data-lv="${br}" style="width:auto;max-width:58%">${LAD[br].steps.map((s,i)=>`<option value="${i}" ${stepOf(br).i===i?'selected':''}>${i+1}. ${esc(exName(s))}</option>`).join('')}</select></div>`).join('')}</div>
+ <div class="card"><div class="lbl">Sao lưu dữ liệu</div><p class="muted" style="font-size:12.5px;margin:0 0 8px">Dữ liệu chỉ nằm trong trình duyệt của máy này. Thỉnh thoảng bấm "Sao chép" rồi dán vào Ghi chú để giữ bản sao.</p>
+  <textarea id="bk" placeholder="Dán dữ liệu sao lưu vào đây để khôi phục"></textarea>
+  <div class="row" style="margin-top:8px"><button class="btn sm" id="bkcopy">Sao chép dữ liệu</button><button class="btn sm ghost" id="bkload">Khôi phục từ ô trên</button></div></div>
+ <div class="card"><div class="lbl">An toàn</div><ul style="margin:0;padding-left:18px;font-size:13.5px"><li>Dừng ngay nếu đau ngực, chóng mặt, khó thở bất thường, tim đập loạn.</li><li>Đau nhói ở khớp (khác mỏi cơ) → bỏ bài đó, lùi bậc.</li><li>Tuổi 40+: nên đo huyết áp trước khi tập buổi C cường độ cao.</li><li>App là công cụ hỗ trợ, không thay thế tư vấn y tế.</li></ul></div>
+ <div class="card"><div class="lbl">Cài lên màn hình chính</div><p style="margin:0;font-size:13.5px">Trên iPhone: mở trang này bằng Safari → nút Chia sẻ → <b>Thêm vào MH chính</b>.</p></div>
+ <button class="btn ghost big" id="reset" style="margin-top:12px;color:var(--danger)">Xóa toàn bộ dữ liệu</button>
+ <p class="muted" style="text-align:center;font-size:12px">Calisthenics Quân Đội · Tác giả: Steve Anh</p><div style="height:10px"></div>`;
+ $('#smode').onchange=e=>{ST.mode=e.target.value;save();toast('Đã đổi lịch')};
+ $('#sstart').onchange=e=>{ST.start=e.target.value;save();toast('Đã đổi ngày bắt đầu')};
+ $('#ssound').onchange=e=>{ST.sound=e.target.checked?1:0;save()};
+ $('#scaut').onchange=e=>{ST.caution=e.target.checked?1:0;save()};
+ V.querySelectorAll('[data-lv]').forEach(s=>s.onchange=()=>{ST.lv=ST.lv||{};ST.lv[s.dataset.lv]={i:+s.value,h:0,m:0};save();toast('Đã chỉnh bậc')});
+ $('#bkcopy').onclick=()=>{const t=JSON.stringify(ST);$('#bk').value=t;try{navigator.clipboard.writeText(t).then(()=>toast('Đã sao chép'),()=>toast('Hãy tự chọn và sao chép ô bên trên'))}catch(e){toast('Hãy tự chọn và sao chép ô bên trên')}};
+ $('#bkload').onclick=()=>{try{const o=JSON.parse($('#bk').value);if(!o||!o.onb)throw 0;ST=o;save();toast('Đã khôi phục');render()}catch(e){toast('Dữ liệu không hợp lệ')}};
+ let rc=0;$('#reset').onclick=()=>{rc++;if(rc<2){toast('Bấm lần nữa để xác nhận xóa');return}try{localStorage.removeItem(KEY)}catch(e){}ST={v:1};OB={step:0,par:[],a:{}};render()};
+}
+
+/* ===== AUDIO / WAKE ===== */
+let AC=null,WL=null;
+function unlock(){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume()}catch(e){}}
+function beep(f=880,ms=160,n=1){if(ST.sound===0)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain();o.type='square';o.frequency.value=f;g.gain.value=.07;o.connect(g);g.connect(AC.destination);const t=AC.currentTime+i*(ms/1000+.07);o.start(t);o.stop(t+ms/1000)}}catch(e){}try{navigator.vibrate&&navigator.vibrate(120)}catch(e){}}
+async function wake(on){try{if(on&&'wakeLock' in navigator){WL=await navigator.wakeLock.request('screen')}else if(!on&&WL){await WL.release();WL=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&PL)wake(true)});
+
+/* ===== PLAYER ===== */
+let PL=null,TMR=null,PF=null;
+const mmss=s=>String(Math.floor(Math.max(0,s)/60)).padStart(2,'0')+':'+String(Math.max(0,s)%60).padStart(2,'0');
+function startPlayer(sess){unlock();wake(true);
+ PL={s:sess,t0:Date.now(),stage:'warm',i:0,set:0,res:sess.items.map(()=>[]),round:0};
+ $('#player').classList.remove('hide');document.body.style.overflow='hidden';pRender()}
+function pClose(save_){clearInterval(TMR);if(PF)active.delete(PF);PF=null;wake(false);$('#player').classList.add('hide');$('#player').innerHTML='';document.body.style.overflow='';PL=null;render()}
+function pFrame(title,prog,main,foot){const P=$('#player');P.innerHTML=`<div class="pl-top"><button class="btn sm ghost" id="pq">✕</button><span class="ttl">${title}</span><span class="sp"></span><span class="muted" id="pt" style="font:600 13px Oswald"></span></div><div class="pl-bar"><i style="width:${prog}%"></i></div><div class="pl-main">${main}</div><div class="pl-foot">${foot}</div>`;
+ $('#pq').onclick=()=>{if(confirmQuit())pClose()};
+ const tick=()=>{const e=$('#pt');if(e&&PL)e.textContent=mmss(Math.round((Date.now()-PL.t0)/1000))};tick();
+}
+let qc=0;function confirmQuit(){qc++;if(qc>=2){qc=0;return true}toast('Bấm ✕ lần nữa để thoát (buổi này không được lưu)');setTimeout(()=>qc=0,2500);return false}
+function showFig(id,box){if(PF)active.delete(PF);const e=BYID[id];PF=buildFig(e,box);draw(PF,e._P[0]);if(!RM)active.add(PF)}
+function totalSets(){return PL.s.circuit?PL.s.items.length*PL.s.cfg.n:PL.s.items.reduce((a,i)=>a+i.sets,0)}
+function doneSets(){if(PL.s.circuit)return PL.round*PL.s.items.length+PL.i;let n=0;for(let k=0;k<PL.i;k++)n+=PL.s.items[k].sets;return n+PL.set}
+function pRender(){clearInterval(TMR);const s=PL.s;const prog=Math.round(doneSets()/totalSets()*100);
+ if(PL.stage==='warm'||PL.stage==='cool'){const W=PL.stage==='warm'?WARM:COOL;const ttl=PL.stage==='warm'?'Khởi động':'Giãn cơ';
+  pFrame(ttl,PL.stage==='warm'?0:100,`<div class="lbl">${PL.stage==='warm'?'Bước 1 · 6–7 phút':'Bước cuối · 5 phút'}</div><div class="pl-name">${ttl}</div>
+   <div class="clock" id="wc" style="font-size:64px;color:var(--khaki)">${PL.stage==='warm'?'06:00':'05:00'}</div>
+   <ul class="wlist">${W.map(x=>`<li><b>${x[0]}</b><span>${x[1]}</span></li>`).join('')}</ul>
+   <p class="muted" style="font-size:12.5px">${PL.stage==='warm'?'Khởi động kỹ giúp khớp ở tuổi 40 an toàn hơn nhiều. Bấm đồng hồ để đếm giờ.':'Giữ mỗi động tác, thở chậm, không nhún.'}</p>`,
+   `<button class="btn ghost" id="wt">⏱ Đếm giờ</button><button class="btn gold" id="wn">${PL.stage==='warm'?'Vào bài chính →':'Hoàn thành ✓'}</button>`);
+  $('#wt').onclick=()=>{let left=PL.stage==='warm'?360:300;const end=Date.now()+left*1000;clearInterval(TMR);TMR=setInterval(()=>{left=Math.ceil((end-Date.now())/1000);const c=$('#wc');if(c)c.textContent=mmss(left);const pt=$('#pt');if(pt)pt.textContent=mmss(Math.round((Date.now()-PL.t0)/1000));if(left<=0){clearInterval(TMR);beep(988,250,2)}},250)};
+  $('#wn').onclick=()=>{if(PL.stage==='warm'){PL.stage=s.circuit?'cprep':'ex';pRender()}else finish()};return}
+ if(s.circuit)return cRender();
+ const it=s.items[PL.i];
+ if(PL.stage==='ex'){const isT=it.u==='s';const prev=PL.res[PL.i][PL.set-1];const def=prev??(lastBest(it)??it.r[0]);
+  pFrame(`${SESS[s.t].n}`,prog,`<div class="pl-fig" id="pf"></div>
+   <div><div class="pl-sub">${it.kind==='L'?`${LAD[it.br].ic} ${LAD[it.br].n} · Bậc ${it.lvl}`:'Phụ trợ'} · Bài ${PL.i+1}/${s.items.length}</div><div class="pl-name">${esc(it.nm)}</div></div>
+   <div class="setdots">${Array.from({length:it.sets},(_,k)=>`<i class="${k<PL.set?'done':k===PL.set?'cur':''}"></i>`).join('')}</div>
+   <div class="target"><span>Hiệp ${PL.set+1}/${it.sets} · mục tiêu</span><b>${it.r[0]}–${it.r[1]}</b><span>${unitTxt(it)}${it.per}</span></div>
+   ${isT?`<div class="clock work" id="hc">00:00</div><button class="btn big" id="hold">▶ Bắt đầu giữ</button>`:''}
+   <div class="stepper"><button id="mn">−</button><div class="v"><span id="rv">${def}</span><small>${isT?'giây đã giữ':'lần đã làm'}</small></div><button id="pl">+</button></div>
+   ${it.note?`<div class="callout">${esc(it.note)}</div>`:''}
+   <details class="cues"><summary>Cách làm</summary><ol>${BYID[it.ex].steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`,
+   `<button class="btn ghost" id="skip">Bỏ bài</button><button class="btn hot" id="ok">✓ Xong hiệp</button>`);
+  showFig(it.ex,$('#pf'));
+  let v=+def;const rv=$('#rv');const step=isT?5:1;
+  $('#mn').onclick=()=>{v=Math.max(0,v-step);rv.textContent=v};$('#pl').onclick=()=>{v+=step;rv.textContent=v};
+  if(isT){let run=false,st0=0;$('#hold').onclick=()=>{unlock();if(!run){run=true;st0=Date.now();$('#hold').textContent='■ Dừng';beep(660,90);TMR=setInterval(()=>{const el=Math.floor((Date.now()-st0)/1000);$('#hc').textContent=mmss(el);v=el;rv.textContent=v;if(el===it.r[1]){beep(988,250,2)}},250)}else{run=false;clearInterval(TMR);$('#hold').textContent='▶ Giữ lại'}}}
+  $('#ok').onclick=()=>{clearInterval(TMR);PL.res[PL.i][PL.set]=v;PL.set++;if(PL.set>=it.sets){PL.i++;PL.set=0;if(PL.i>=s.items.length){PL.stage='cool';return pRender()}PL.stage='rest';PL.restS=Math.max(it.rest,60)}else{PL.stage='rest';PL.restS=it.rest}pRender()};
+  $('#skip').onclick=()=>{clearInterval(TMR);PL.i++;PL.set=0;if(PL.i>=s.items.length){PL.stage='cool'}else{PL.stage='ex'}pRender()};
+  return}
+ if(PL.stage==='rest'){const nx=s.items[PL.i];let left=Math.round(PL.restS*(ST.caution?1.25:1));const end0=Date.now();let end=end0+left*1000;
+  pFrame('Nghỉ',prog,`<div class="lbl" style="text-align:center">Nghỉ · thở sâu</div><div class="clock" id="rc">${mmss(left)}</div>
+   <div class="card"><div class="lbl">Tiếp theo</div><div class="row"><div class="mini" id="nf" style="width:90px;height:56px;border-radius:8px;overflow:hidden;background:#141a10"></div><div><b>${esc(nx.nm)}</b><div class="muted" style="font-size:12.5px">Hiệp ${PL.set+1}/${nx.sets} · ${nx.r[0]}–${nx.r[1]} ${unitTxt(nx)}${nx.per}</div></div></div></div>
+   <p class="muted" style="text-align:center;font-size:12.5px">Mẹo: nếu hiệp vừa rồi quá dễ, hiệp sau làm chậm hơn (hạ 3 giây).</p>`,
+   `<button class="btn ghost" id="p15">+15 giây</button><button class="btn gold" id="go2">Vào hiệp →</button>`);
+  miniFig(nx.ex,$('#nf'));
+  TMR=setInterval(()=>{left=Math.ceil((end-Date.now())/1000);const c=$('#rc');if(c)c.textContent=mmss(left);const pt=$('#pt');if(pt)pt.textContent=mmss(Math.round((Date.now()-PL.t0)/1000));if(left<=3&&left>=1&&PL._b!==left){PL._b=left;beep(660,80)}if(left<=0){clearInterval(TMR);beep(988,250,2);PL.stage='ex';pRender()}},200);
+  $('#p15').onclick=()=>{end+=15000};$('#go2').onclick=()=>{clearInterval(TMR);PL.stage='ex';pRender()};return}
+}
+function lastBest(it){const logs=(ST.logs||[]).slice().reverse();for(const l of logs){const x=(l.items||[]).find(i=>i.ex===it.ex&&i.nm===it.nm&&i.sets);if(x&&x.sets.length)return x.sets[0]}return null}
+/* circuit */
+function cRender(){const s=PL.s,c=s.cfg;
+ if(PL.stage==='cprep'){PL.phase='prep';PL.left=10}
+ const it=s.items[PL.i];const isWork=PL.phase==='work';const prog=Math.round(doneSets()/totalSets()*100);
+ const lab=PL.phase==='prep'?'Chuẩn bị':PL.phase==='rb'?'Nghỉ giữa vòng':isWork?'LÀM!':'Nghỉ';
+ const showIt=(PL.phase==='rest'||PL.phase==='rb')?s.items[PL.i]:it;
+ pFrame(`${SESS[s.t].n} · Vòng ${PL.round+1}/${c.n}`,prog,`<div class="pl-fig" id="pf"></div><div style="text-align:center"><div class="lbl">${lab}${PL.phase!=='work'?' · tiếp theo':''}</div><div class="pl-name">${esc(showIt.nm)}</div></div>
+  <div class="clock ${isWork?'work':''}" id="cc">${mmss(PL.left)}</div>
+  <div class="setdots">${s.items.map((_,k)=>`<i class="${k<PL.i?'done':k===PL.i?'cur':''}"></i>`).join('')}</div>
+  <p class="muted" style="text-align:center;font-size:12.5px">${isWork?'Giữ kỹ thuật. Đuối thì chậm lại, không dừng hẳn.':'Thở sâu, lắc nhẹ tay chân.'}</p>`,
+  `<button class="btn ghost" id="cpause">⏸ Tạm dừng</button><button class="btn gold" id="cnext">Bỏ qua →</button>`);
+ showFig(showIt.ex,$('#pf'));
+ PL.stage='circ';let end=Date.now()+PL.left*1000;let paused=false;
+ const adv=()=>{clearInterval(TMR);
+  if(PL.phase==='prep'){PL.phase='work';PL.left=c.w;beep(988,220)}
+  else if(PL.phase==='work'){if(PL.i<s.items.length-1){PL.phase='rest';PL.i++;PL.left=c.r;beep(520,220);if(!c.r){PL.phase='work';PL.left=c.w}}else{PL.round++;PL.i=0;if(PL.round>=c.n){PL.stage='cool';PL.rounds=PL.round;beep(988,300,3);return pRender()}PL.phase='rb';PL.left=c.rb;beep(520,300,2)}}
+  else{PL.phase='work';PL.left=c.w;beep(988,220)}
+  cRender()};
+ TMR=setInterval(()=>{if(paused)return;PL.left=Math.ceil((end-Date.now())/1000);const e=$('#cc');if(e)e.textContent=mmss(PL.left);const pt=$('#pt');if(pt)pt.textContent=mmss(Math.round((Date.now()-PL.t0)/1000));if(PL.left<=3&&PL.left>=1&&PL._b!==PL.left+'_'+PL.phase+PL.i){PL._b=PL.left+'_'+PL.phase+PL.i;beep(660,70)}if(PL.left<=0)adv()},200);
+ $('#cnext').onclick=adv;
+ $('#cpause').onclick=()=>{paused=!paused;if(!paused)end=Date.now()+PL.left*1000;$('#cpause').textContent=paused?'▶ Tiếp tục':'⏸ Tạm dừng'};
+}
+/* finish & progression */
+function finish(){const s=PL.s;const dur=Math.round((Date.now()-PL.t0)/1000);const lvup=[],lvdn=[];
+ const log={d:today(),t:s.t,dur,items:[]};
+ if(s.circuit){log.rounds=PL.rounds||s.cfg.n;log.items=s.items.map(i=>({ex:i.ex,nm:i.nm}))}
+ else s.items.forEach((it,k)=>{const sets=PL.res[k].filter(v=>v!==undefined);log.items.push({ex:it.ex,nm:it.nm,br:it.br,sets});
+  if(it.kind==='L'&&sets.length){ST.lv=ST.lv||{};const cur=ST.lv[it.br]||{i:0,h:0,m:0};
+   const allTop=sets.length>=it.sets&&sets.every(v=>v>=it.r[1]);const miss=sets[0]<it.r[0];
+   if(allTop){cur.h=(cur.h||0)+1;cur.m=0}else{cur.h=0;if(miss)cur.m=(cur.m||0)+1;else cur.m=0}
+   if(cur.h>=2&&cur.i<LAD[it.br].steps.length-1){lvup.push(it.br)}
+   if(cur.m>=2&&cur.i>0){lvdn.push(it.br)}
+   ST.lv[it.br]=cur}});
+ ST.logs=ST.logs||[];ST.logs.push(log);save();
+ const total=log.items.reduce((a,i)=>a+(i.sets||[]).reduce((x,y)=>x+(+y||0),0),0);
+ const {r}=rank();
+ pFrame('Hoàn thành',100,`<div style="text-align:center;padding:10px 0"><div style="font-size:56px">🎖</div><div class="pl-name">Nhiệm vụ hoàn thành!</div><div class="muted">${SESS[s.t].full}</div></div>
+  <div class="stats"><div class="stat"><b>${mmss(dur)}</b><span>thời gian</span></div><div class="stat"><b>${s.circuit?log.rounds+' vòng':total}</b><span>${s.circuit?'cardio':'tổng lần/giây'}</span></div><div class="stat"><b>🔥${streak()}</b><span>chuỗi ngày</span></div></div>
+  ${lvup.map(br=>{const L=LAD[br];const nx=L.steps[ST.lv[br].i+1];return `<div class="lvup"><b>🎖 Đủ chuẩn lên bậc · ${L.n}</b><p style="margin:4px 0 8px;font-size:13.5px">Anh đã đạt mức cao nhất 2 buổi liên tiếp. Bậc mới: <b>${esc(exName(nx))}</b>.</p><div class="row"><button class="btn sm gold" data-up="${br}">Lên bậc</button><button class="btn sm ghost" data-stay="${br}">Ở lại thêm</button></div></div>`}).join('')}
+  ${lvdn.map(br=>{const L=LAD[br];const pv=L.steps[ST.lv[br].i-1];return `<div class="lvup" style="border-color:var(--line);background:var(--panel)"><b>${L.n}: bậc hiện tại đang hơi nặng</b><p style="margin:4px 0 8px;font-size:13.5px">2 buổi liên tiếp chưa đạt mức thấp nhất. Lùi về <b>${esc(exName(pv))}</b> để xây nền chắc hơn?</p><div class="row"><button class="btn sm" data-dn="${br}">Lùi 1 bậc</button><button class="btn sm ghost" data-stay="${br}">Giữ nguyên</button></div></div>`}).join('')}
+  <div class="card"><div class="lbl">Cấp bậc</div><b>${r[2]} ${r[1]}</b> · ${(ST.logs||[]).length} buổi</div>`,
+  `<button class="btn big gold" id="fdone">Về trang chính</button>`);
+ $('#pq').onclick=()=>pClose();
+ const P=$('#player');
+ P.querySelectorAll('[data-up]').forEach(b=>b.onclick=()=>{const br=b.dataset.up;ST.lv[br].i++;ST.lv[br].h=0;ST.lv[br].m=0;log.lvup=(log.lvup||[]).concat(LAD[br].n);save();b.parentElement.parentElement.innerHTML=`<b>✓ Đã lên bậc ${LAD[br].n}!</b>`;beep(988,200,3)});
+ P.querySelectorAll('[data-dn]').forEach(b=>b.onclick=()=>{const br=b.dataset.dn;ST.lv[br].i--;ST.lv[br].h=0;ST.lv[br].m=0;save();b.parentElement.parentElement.innerHTML=`<b>✓ Đã lùi 1 bậc ${LAD[br].n}. Xây nền chắc rồi lên lại!</b>`});
+ P.querySelectorAll('[data-stay]').forEach(b=>b.onclick=()=>{const br=b.dataset.stay;ST.lv[br].h=0;ST.lv[br].m=0;save();b.parentElement.parentElement.innerHTML=`<b>✓ Giữ nguyên bậc ${LAD[br].n}.</b>`});
+ $('#fdone').onclick=()=>{pick=null;pClose()};
+}
+
+requestAnimationFrame(loop);
+render();
+</script>
+<script>if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!/claude\.ai|claudeusercontent/.test(location.hostname)){window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})})}</script>
+</body>
+</html>
