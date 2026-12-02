@@ -566,6 +566,7 @@ const SESS={
  A:{n:'Đẩy + Chân',full:'Buổi A — Đẩy + Chân',items:[['L','push'],['L','shoulder'],['L','legs'],['A','dips'],['A','bridge'],['A','calf']]},
  B:{n:'Kéo + Cơ lõi',full:'Buổi B — Kéo + Cơ lõi',items:[['L','pull'],['A','pulldown'],['A','curl'],['A','superman'],['L','core'],['A','flutter']]},
  C:{n:'Cardio quân đội',full:'Buổi C — Cardio quân đội',circuit:['stepjack','squat','mountain','@push','march','burpee','plank']},
+ F:{n:'Tập tự chọn',full:'Tập tự chọn'},
  S:{n:'Nhiệm vụ 10 phút',full:'Nhiệm vụ nhanh 10 phút',circuit:['@push','@legs','@pull','@core','mountain'],fixed:{w:40,r:20,n:2,rb:60}}
 };
 const SCHED={full:['A','B','C','A','B','C','R'],busy:['A','R','B','R','C','R','R']}; // Mon..Sun
@@ -577,7 +578,7 @@ const COOL=[['30 giây','Giãn ngực ở khung cửa'],['30 giây/bên','Giãn 
 const KEY='cqd_app_v1';let ST;
 function load(){try{ST=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){ST=null}if(!ST)ST={v:1}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
-load();
+load();persistStore();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -606,6 +607,16 @@ function buildSession(t){
  return{t,items}}
 function estMin(s){if(s.circuit){const c=s.cfg;return Math.round(((c.w+c.r)*s.items.length*c.n+c.rb*(c.n-1))/60)+10}let sec=0;s.items.forEach(i=>{sec+=i.sets*(i.u==='s'?i.r[1]:i.r[1]*3.5)+(i.sets-1)*i.rest+40});return Math.round(sec/60)+11}
 
+/* ===== FREE PRACTICE ===== */
+const TIMED=['plank','kneeplank','hollow','wallsit'];
+function freeItem(id){const e=BYID[id];let r=[8,12],u,per='';
+ for(const br of BR_ORDER){const st=LAD[br].steps.find(x=>x.ex===id);if(st){r=st.r;u=st.u;per=st.per||'';break}}
+ if(!u){const a=Object.values(ACC).find(x=>x.ex===id);if(a)r=a.r}
+ if(TIMED.includes(id)){u='s';if(!LAD.core.steps.some(x=>x.ex===id))r=[20,45]}
+ if(['lunge','bulgarian'].includes(id))per='/chân';
+ return{kind:'A',ex:id,nm:e.vn,r,u,per,sets:3,rest:u==='s'?45:60}}
+function startFree(ids){const items=ids.map(freeItem);if(!items.length)return;$('#sheet').classList.add('hide');$('#sheet').innerHTML='';startPlayer({t:'F',items})}
+function persistStore(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 /* ===== MINI FIG (static) ===== */
 function miniFig(id,box){const e=BYID[id];if(!e)return;const F=buildFig(e,box);draw(F,e._P[e._P.length>1?1:0])}
 let libIO=null;
@@ -638,7 +649,8 @@ const ASK=[
 function onboard(){const s=OB.step;
  if(s===0)return `<div class="wrap ob"><div class="mission"><div class="tag">MILITARY CALISTHENICS · KHÔNG DỤNG CỤ</div><h2>Calisthenics<br>Quân Đội</h2><p class="meta" style="font-size:15px;margin:10px 0 0">Huấn luyện viên riêng trong túi anh. Mỗi ngày một nhiệm vụ, tự lên cấp khi anh đủ mạnh. Tập ở nhà, phòng ngủ, công viên. Chỉ cần sàn 2×2 m, một chiếc khăn tắm, mép giường và một cái bàn chắc.</p></div>
   <div class="card" style="margin-top:14px"><div class="lbl">Thiết lập 2 phút</div><ol style="margin:0;padding-left:20px"><li>Kiểm tra sức khỏe nhanh</li><li>Kiểm tra đầu vào để xếp cấp</li><li>Chọn lịch tập</li></ol></div>
-  <button class="btn big gold" style="margin-top:16px" data-go="1">Nhập ngũ →</button><p class="muted" style="text-align:center;font-size:12px;margin-top:10px">Dữ liệu chỉ lưu trên máy này. Tác giả: Steve Anh</p></div>`;
+  <button class="btn big gold" style="margin-top:16px" data-go="1">Nhập ngũ →</button><button class="btn big ghost" style="margin-top:10px" data-go="skip">Bỏ qua khảo sát, vào tập luôn</button>
+  <div class="callout" style="margin-top:14px;font-size:12.5px">Trên iPhone: hãy thiết lập trong app mở từ <b>biểu tượng ngoài màn hình chính</b>. Safari và biểu tượng lưu dữ liệu riêng, nếu làm trong Safari thì mở biểu tượng sẽ phải làm lại. Không dùng tab riêng tư.</div><p class="muted" style="text-align:center;font-size:12px;margin-top:10px">Dữ liệu chỉ lưu trên máy này. Tác giả: Steve Anh</p></div>`;
  if(s===1)return `<div class="wrap ob"><div class="lbl">Bước 1/3 · Sức khỏe</div><div class="h2" style="margin-bottom:12px">Khám tuyển nhanh</div>
   ${PARQ.map((q,i)=>`<div class="q"><p>${q}</p><div class="opts"><button class="opt ${OB.par[i]===1?'on':''}" data-pq="${i}" data-v="1">Có</button><button class="opt ${OB.par[i]===0?'on':''}" data-pq="${i}" data-v="0">Không</button></div></div>`).join('')}
   <button class="btn big gold" data-go="2" ${OB.par.filter(v=>v!==undefined).length<PARQ.length?'disabled style="opacity:.5"':''}>Tiếp →</button></div>`;
@@ -656,11 +668,12 @@ function onboard(){const s=OB.step;
 }
 function bindOnboard(){const A=$('#app');
  A.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>{if(b.disabled)return;const g=b.dataset.go;
+  if(g==='skip'){const d=new Date();d.setDate(d.getDate()-dow(d));ST.onb=1;ST.caution=0;ST.mode='full';ST.start=ymd(d);ST.lv={push:{i:2,h:0,m:0},pull:{i:0,h:0,m:0},legs:{i:1,h:0,m:0},core:{i:1,h:0,m:0},shoulder:{i:0,h:0,m:0}};ST.logs=(ST.__keep&&ST.__keep.logs)||[];ST.body=(ST.__keep&&ST.__keep.body)||[];delete ST.__keep;ST.sound=1;save();persistStore();TAB='home';render();toast('Đã vào doanh trại! Có thể chỉnh bậc trong Cài đặt.');return}
   if(g==='done'){ST.onb=1;ST.caution=OB.par.includes(1)?1:0;ST.mode=OB.mode||'full';ST.start=($('#obStart')||{}).value||today();ST.lv={};
    ST.lv.push={i:OB.a.push,h:0,m:0};
    ST.lv.pull={i:OB.a.pull,h:0,m:0};ST.lv.legs={i:OB.a.legs,h:0,m:0};ST.lv.core={i:OB.a.core,h:0,m:0};
    ST.lv.shoulder={i:OB.a.push>=3?1:0,h:0,m:0};
-   ST.logs=[];ST.body=[];ST.sound=1;save();TAB='home';render();toast('Chào mừng tân binh!');return}
+   ST.logs=(ST.__keep&&ST.__keep.logs)||[];ST.body=(ST.__keep&&ST.__keep.body)||[];delete ST.__keep;ST.sound=1;save();persistStore();TAB='home';render();toast('Chào mừng tân binh!');return}
   OB.step=+g;render()});
  A.querySelectorAll('[data-pq]').forEach(b=>b.onclick=()=>{OB.par[+b.dataset.pq]=+b.dataset.v;render()});
  A.querySelectorAll('[data-ak]').forEach(b=>b.onclick=()=>{OB.a[b.dataset.ak]=+b.dataset.v;render()});
@@ -681,7 +694,7 @@ function vHome(){const V=$('#view');const d=new Date();const tdy=schedFor(d);con
   <h2>${SESS[t].full}</h2><div class="meta">≈ ${estMin(s)} phút gồm khởi động và giãn cơ${s.circuit?` · ${s.cfg.w}s làm / ${s.cfg.r}s nghỉ × ${s.cfg.n} vòng`:''}</div>
   <ul class="exlist">${s.items.map((it,i)=>`<li data-ex="${it.ex}"><div class="mini" id="mini${i}"></div><div class="nm">${esc(it.nm)}<small>${it.kind==='L'?`${LAD[it.br].n} · Cấp ${it.lvl}`:(s.circuit?'Vòng tròn':'Phụ trợ')}</small></div><div class="sr">${s.circuit?s.cfg.w+'s':`${it.sets} × ${it.r[0]}–${it.r[1]}`}<small>${s.circuit?'':unitTxt(it)+it.per}</small></div></li>`).join('')}</ul>
   ${done.length?`<div class="callout ok" style="margin-bottom:10px">✓ Hôm nay anh đã hoàn thành ${done.map(l=>SESS[l.t].n).join(', ')}. Tập thêm là tùy chọn.</div>`:''}
-  <button class="btn big hot" id="go">▶ BẮT ĐẦU NHIỆM VỤ</button>
+  <button class="btn big hot" id="go">${done.length?'↻ TẬP LẠI BUỔI NÀY':'▶ BẮT ĐẦU NHIỆM VỤ'}</button>
   <div class="alt">${t!=='S'?'<button class="btn sm ghost" data-pick="S">⚡ Bận? 10 phút</button>':''}${['A','B','C'].filter(x=>x!==t).map(x=>`<button class="btn sm ghost" data-pick="${x}">Đổi sang ${x}</button>`).join('')}${pick?'<button class="btn sm ghost" data-pick="">↺ Theo lịch</button>':''}</div></div>`;
  }
  // week strip
@@ -689,11 +702,12 @@ function vHome(){const V=$('#view');const d=new Date();const tdy=schedFor(d);con
  html+=`<div class="sec"><div class="row"><div class="lbl" style="margin:0">Tuần này</div><span class="sp"></span><span class="muted" style="font-size:12px">${ST.mode==='busy'?'Lịch 3 buổi':'Lịch 6 buổi'}</span></div><div class="weekstrip">${[0,1,2,3,4,5,6].map(i=>{const dd=new Date(mon);dd.setDate(mon.getDate()+i);const k=ymd(dd);const sc=schedFor(dd);return `<div class="wd ${sc} ${logsOn(k).length?'done':''} ${k===today()?'today':''}"><b>${DN[i]}</b><span>${sc==='R'?'–':sc}</span></div>`}).join('')}</div></div>`;
  const {r,nx,n}=rank();
  html+=`<div class="stats"><div class="stat"><b>${n}</b><span>buổi đã tập</span></div><div class="stat"><b>🔥${streak()}</b><span>chuỗi ngày</span></div><div class="stat"><b style="font-size:18px">${r[1]}</b><span>${nx?`còn ${nx[0]-n} buổi lên ${nx[1]}`:'cấp cao nhất'}</span></div></div>`;
+ html+=`<div class="card" style="margin-top:12px"><div class="lbl">Tập tự chọn</div><p style="margin:0 0 10px;font-size:13.5px">Muốn tập riêng một bài hoặc tự ghép vài bài? Vào Kho bài tập, chọn bài rồi bấm Tập.</p><button class="btn" id="freego">☐ Chọn bài để tập</button></div>`;
  html+=`<div class="card" style="margin-top:12px"><div class="lbl">Lời huấn luyện viên</div><p style="margin:0">${tip()}</p></div><div style="height:10px"></div>`;
  V.innerHTML=html;
  V.querySelectorAll('[data-pick]').forEach(b=>b.onclick=()=>{pick=b.dataset.pick||null;render()});
  V.querySelectorAll('.exlist li').forEach((li,i)=>{miniFig(li.dataset.ex,li.querySelector('.mini'));li.onclick=()=>openEx(li.dataset.ex)});
- const g=$('#go');if(g)g.onclick=()=>startPlayer(buildSession(t));
+ const g=$('#go');if(g)g.onclick=()=>startPlayer(buildSession(t));$('#freego').onclick=()=>{SELMODE=true;show('lib')};
 }
 const TIPS=['Mỗi hiệp dừng khi còn sức làm thêm 1–3 lần. Kỹ thuật đẹp quan trọng hơn số lần.','Hạ người 2–3 giây, đẩy lên 1 giây. Thở ra khi dùng lực.','Ê ẩm cơ 1–2 ngày sau tập là bình thường. Đau nhói ở khớp thì dừng bài đó.','Bụng nhỏ đi nhờ ăn uống và vận động cả ngày, không nhờ gập bụng. Ăn đủ đạm: khoảng 1,6 g/kg/ngày.','Ngồi máy 60–90 phút thì đứng dậy 2 phút: 10 squat hoặc giãn ngực ở khung cửa.','Ngủ 7–8 giờ. Thiếu ngủ thì sức mạnh và khả năng giảm mỡ đều giảm.','Tuần 4 và 8 là tuần giảm tải: ít hiệp hơn để cơ thể hồi phục rồi bứt lên.','Quy tắc lên cấp: 2 buổi liên tiếp đạt mức cao nhất ở mọi hiệp là lên bậc mới.'];
 function tip(){const i=(new Date().getDate()+(ST.logs||[]).length)%TIPS.length;return TIPS[i]}
@@ -708,9 +722,10 @@ function openEx(id,o){const e=BYID[id];const S=$('#sheet');S.classList.remove('h
  <div><div class="lbl">Lỗi hay gặp</div><span class="muted">${esc(e.err)}</span></div>
  <div class="two"><div><div class="lbl" style="color:var(--khaki)">↓ Dễ hơn</div>${esc(e.easy)}</div><div><div class="lbl" style="color:var(--khaki)">↑ Khó hơn</div>${esc(e.hard)}</div></div>
  ${e.safe?`<div class="callout">⚠️ ${esc(e.safe)}</div>`:''}
- <a class="btn ghost" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">▶ Xem video mẫu (cần mạng)</a></div></div>`;
+ <button class="btn hot big" id="sgo">▶ Tập riêng bài này (3 hiệp)</button>
+ <a class="btn ghost" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">Xem video mẫu (cần mạng)</a></div></div>`;
  const F=buildFig(e,$('#sfig'));draw(F,e._P[0]);if(!RM)active.add(F);
- const close=()=>{active.delete(F);S.classList.add('hide');S.innerHTML=''};$('#sx').onclick=close;S.onclick=ev=>{if(ev.target===S)close()};
+ const close=()=>{active.delete(F);S.classList.add('hide');S.innerHTML=''};$('#sx').onclick=close;$('#sgo').onclick=()=>{active.delete(F);startFree([id])};S.onclick=ev=>{if(ev.target===S)close()};
 }
 
 /* ===== PATH ===== */
@@ -723,15 +738,20 @@ function vPath(){const V=$('#view');
 }
 
 /* ===== LIBRARY ===== */
-let LQ='',LG='all';
+let LQ='',LG='all',SELMODE=false;const SEL=new Set();
 function vLib(){const V=$('#view');active.clear();
  V.innerHTML=`<div class="sec" style="padding-bottom:0"><div class="h2">Kho bài tập</div></div><div class="search"><span>🔎</span><input id="lq" type="search" placeholder="Tìm: hít đất, xô, tay trước, bụng…" value="${esc(LQ)}"><span class="muted" id="lc" style="font-size:12px"></span></div>
+ <div class="row" style="margin-top:10px"><button class="btn sm ${SELMODE?'gold':'ghost'}" id="selmode">${SELMODE?'✓ Đang chọn bài':'☐ Chọn bài để tập'}</button>${SELMODE?`<span class="muted" style="font-size:12.5px">Chạm vào bài để chọn, chọn theo thứ tự muốn tập</span>`:''}</div>
  <div class="chips">${[['all','Tất cả']].concat(Object.entries(G)).map(([k,v])=>`<button class="chip ${LG===k?'on':''}" data-g="${k}">${v}</button>`).join('')}</div><div class="lib" id="lgrid"></div><div style="height:10px"></div>`;
  const norm=s=>(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
  const grid=$('#lgrid');
  const list=EX.filter(e=>(LG==='all'||e.g.includes(LG))&&norm(LQ).trim().split(/\s+/).filter(Boolean).every(w=>norm([e.vn,e.en,e.g.map(x=>G[x]).join(' ')].join(' ')).includes(w)));
  $('#lc').textContent=list.length+' bài';
- list.forEach(e=>{const b=document.createElement('button');b.className='tile';b.innerHTML=`<div class="fig"></div><div class="t">${esc(e.vn)}<small>${'★'.repeat(e.lv)} · ${e.g.map(x=>G[x]).slice(0,2).join(', ')}</small></div>`;grid.appendChild(b);liveFig(e.id,b.querySelector('.fig'));b.onclick=()=>openEx(e.id)});
+ const order=[...SEL];
+ list.forEach(e=>{const b=document.createElement('button');b.className='tile';const k=order.indexOf(e.id);b.innerHTML=`<div class="fig" style="position:relative"></div><div class="t">${esc(e.vn)}<small>${'★'.repeat(e.lv)} · ${e.g.map(x=>G[x]).slice(0,2).join(', ')}</small></div>`;if(k>=0){b.style.borderColor='var(--gold)';b.style.boxShadow='0 0 0 2px var(--gold)'}grid.appendChild(b);liveFig(e.id,b.querySelector('.fig'));if(k>=0){const bd=document.createElement('span');bd.textContent=k+1;bd.style.cssText='position:absolute;right:6px;top:6px;z-index:2;background:var(--gold);color:#1d1505;font:700 14px Oswald;width:26px;height:26px;border-radius:50%;display:grid;place-items:center';b.querySelector('.fig').appendChild(bd)}
+  b.onclick=()=>{if(SELMODE){if(SEL.has(e.id))SEL.delete(e.id);else SEL.add(e.id);vLib()}else openEx(e.id)}});
+ if(SEL.size){const bar=document.createElement('div');bar.style.cssText='position:fixed;left:0;right:0;bottom:calc(70px + var(--sb));z-index:45;padding:8px 14px;display:flex;gap:8px;max-width:720px;margin:0 auto';bar.innerHTML=`<button class="btn hot" style="flex:1" id="selgo">▶ Tập ${SEL.size} bài đã chọn</button><button class="btn ghost" style="background:var(--bg2)" id="selclr">Bỏ chọn</button>`;V.appendChild(bar);$('#selgo').onclick=()=>{const ids=[...SEL];SEL.clear();SELMODE=false;startFree(ids)};$('#selclr').onclick=()=>{SEL.clear();vLib()}}
+ $('#selmode').onclick=()=>{SELMODE=!SELMODE;if(!SELMODE)SEL.clear();vLib()};
  $('#lq').oninput=ev=>{LQ=ev.target.value;const pos=ev.target.selectionStart;vLib();const q=$('#lq');q.focus();try{q.setSelectionRange(pos,pos)}catch(e){}};
  V.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{LG=b.dataset.g;vLib()});
 }
@@ -775,6 +795,7 @@ function vSet(){const V=$('#view');
   <div class="row" style="margin-top:8px"><button class="btn sm" id="bkcopy">Sao chép dữ liệu</button><button class="btn sm ghost" id="bkload">Khôi phục từ ô trên</button></div></div>
  <div class="card"><div class="lbl">An toàn</div><ul style="margin:0;padding-left:18px;font-size:13.5px"><li>Dừng ngay nếu đau ngực, chóng mặt, khó thở bất thường, tim đập loạn.</li><li>Đau nhói ở khớp (khác mỏi cơ) → bỏ bài đó, lùi bậc.</li><li>Tuổi 40+: nên đo huyết áp trước khi tập buổi C cường độ cao.</li><li>App là công cụ hỗ trợ, không thay thế tư vấn y tế.</li></ul></div>
  <div class="card"><div class="lbl">Cài lên màn hình chính</div><p style="margin:0;font-size:13.5px">Trên iPhone: mở trang này bằng Safari → nút Chia sẻ → <b>Thêm vào MH chính</b>.</p></div>
+ <button class="btn ghost big" id="reonb" style="margin-top:12px">Làm lại khảo sát xếp cấp (giữ nhật ký)</button>
  <button class="btn ghost big" id="reset" style="margin-top:12px;color:var(--danger)">Xóa toàn bộ dữ liệu</button>
  <p class="muted" style="text-align:center;font-size:12px">Calisthenics Quân Đội · Tác giả: Steve Anh<br>Ảnh minh họa tạo bằng Google Gemini</p><div style="height:10px"></div>`;
  $('#smode').onchange=e=>{ST.mode=e.target.value;save();toast('Đã đổi lịch')};
@@ -785,6 +806,7 @@ function vSet(){const V=$('#view');
  V.querySelectorAll('[data-lv]').forEach(s=>s.onchange=()=>{ST.lv=ST.lv||{};ST.lv[s.dataset.lv]={i:+s.value,h:0,m:0};save();toast('Đã chỉnh bậc')});
  $('#bkcopy').onclick=()=>{const t=JSON.stringify(ST);$('#bk').value=t;try{navigator.clipboard.writeText(t).then(()=>toast('Đã sao chép'),()=>toast('Hãy tự chọn và sao chép ô bên trên'))}catch(e){toast('Hãy tự chọn và sao chép ô bên trên')}};
  $('#bkload').onclick=()=>{try{const o=JSON.parse($('#bk').value);if(!o||!o.onb)throw 0;ST=o;save();toast('Đã khôi phục');render()}catch(e){toast('Dữ liệu không hợp lệ')}};
+ $('#reonb').onclick=()=>{ST.onb=0;save();OB={step:1,par:[],a:{}};const keep={logs:ST.logs,body:ST.body};ST.__keep=keep;render()};
  let rc=0;$('#reset').onclick=()=>{rc++;if(rc<2){toast('Bấm lần nữa để xác nhận xóa');return}try{localStorage.removeItem(KEY)}catch(e){}ST={v:1};OB={step:0,par:[],a:{}};render()};
 }
 
