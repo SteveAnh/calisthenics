@@ -182,6 +182,8 @@ textarea{min-height:110px;font:12px ui-monospace,monospace}
 .hist li b{font-family:Oswald;min-width:28px;color:var(--khaki)}
 .spark{width:100%;height:60px;display:block}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--sb));background:var(--sand);color:#151a10;font-weight:800;padding:10px 16px;border-radius:12px;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.phrow{display:flex;gap:3px;width:100%;height:100%;background:#3d3f38}.phrow .pc{flex:1;position:relative;background:#45473f;min-width:0}.phrow .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.phrow .pn{position:absolute;left:4px;top:4px;font:700 11px Oswald;letter-spacing:.04em;background:rgba(14,18,11,.78);color:#efe6c8;padding:2px 6px;border-radius:5px}.phrow.strip{height:118px;border-radius:12px;overflow:hidden}
+.tempo{text-align:center;font:700 15px Oswald;letter-spacing:.08em;color:var(--muted);min-height:22px}.tempo.ecc{color:#7fc4ff}.tempo.con{color:var(--hot)}
 .phs{position:relative;width:100%;height:100%;background:#45473f;overflow:hidden}.phs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}.phs img.on{opacity:1}
 .hlm{animation:hlp 1.6s ease-in-out infinite}@keyframes hlp{0%,100%{opacity:.45}50%{opacity:.9}}
 .ob{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:24px 0}
@@ -525,15 +527,22 @@ function loop(ts){if(ts-_lastT>32){_lastT=ts;active.forEach(F=>draw(F,poseAt(F.e
 const PHOTOS={"pushup": ["pushup-A.webp", "pushup-B.webp"], "squat": ["squat-A.webp", "squat-B.webp"], "doorrow": ["doorrow-A.webp", "doorrow-B.webp"], "plank": ["plank-A.webp"], "dips": ["dips-A.webp", "dips-B.webp"], "bridge": ["bridge-A.webp", "bridge-B.webp"], "stepjack": ["stepjack-A.webp", "stepjack-B.webp"], "march": ["march-A.webp", "march-B.webp"], "burpee": ["burpee-A.webp", "burpee-B.webp", "burpee-C.webp"], "calf": ["calf-A.webp", "calf-B.webp"], "superman": ["superman-A.webp", "superman-B.webp"], "pulldown": ["pulldown-A.webp", "pulldown-B.webp"], "towelcurl": ["towelcurl-A.webp", "towelcurl-B.webp"], "flutter": ["flutter-A.webp", "flutter-B.webp"], "crunch": ["crunch-A.webp", "crunch-B.webp"], "shouldertap": ["shouldertap-A.webp", "shouldertap-B.webp"], "incline": ["incline-A.webp", "incline-B.webp"], "kneelpush": ["kneelpush-A.webp", "kneelpush-B.webp"], "diamond": ["diamond-A.webp", "diamond-B.webp"], "lunge": ["lunge-A.webp", "lunge-B.webp"], "bulgarian": ["bulgarian-A.webp", "bulgarian-B.webp"], "wallsit": ["wallsit-A.webp", "wallsit-B.webp"], "inchworm": ["inchworm-A.webp", "inchworm-B.webp", "inchworm-C.webp"], "rocking": ["rocking-A.webp", "rocking-B.webp", "rocking-C.webp"], "wallpush": ["wallpush-A.webp", "wallpush-B.webp"], "decline": ["decline-A.webp", "decline-B.webp"], "boxsquat": ["boxsquat-A.webp", "boxsquat-B.webp"], "kneeplank": ["kneeplank-A.webp"], "pike": ["pike-A.webp", "pike-B.webp"], "mountain": ["mountain-A.webp", "mountain-B.webp"], "hollow": ["hollow-A.webp", "hollow-B.webp"], "pseudo": ["pseudo-A.webp", "pseudo-B.webp"]};
 const _buildFigDraw=buildFig;
 function usePhoto(e){return (ST&&ST.art!=='draw')&&PHOTOS[e.id]}
-buildFig=function(e,box){if(!usePhoto(e))return _buildFigDraw(e,box);
- const d=document.createElement('div');d.className='phs';const fr=PHOTOS[e.id];
- d.innerHTML=fr.map((f,i)=>`<img src="img/${f}" alt="${esc(e.vn)} ${'ABC'[i]}" ${i?'loading="lazy"':''} class="${i?'':'on'}" decoding="async">`).join('');
- box.appendChild(d);const imgs=[...d.querySelectorAll('img')];const seq=fr.length===3?[0,1,2,1]:fr.length===2?[0,1]:[0];
- return{ex:e,ph:imgs,seq,cur:0,t0:performance.now()}};
+const FRL=['① Bắt đầu','② Kết thúc','③'];
+function photoStrip(e,box,cls){const fr=PHOTOS[e.id];const d=document.createElement('div');d.className='phrow '+(cls||'');
+ const labs=fr.length===3?['①','②','③']:fr.length===2?FRL:['Giữ tư thế'];
+ d.innerHTML=fr.map((f,i)=>`<div class="pc"><img src="img/${f}" alt="${esc(e.vn)} ${i+1}" loading="lazy" decoding="async"><span class="pn">${labs[i]}</span></div>`).join('');box.appendChild(d);return d}
+buildFig=function(e,box){if(!usePhoto(e))return _buildFigDraw(e,box);photoStrip(e,box);return{ex:e,ph:true}};
 const _drawSvg=draw;
-draw=function(F,P){if(F.ph){const i=F.ex._P.indexOf(P);if(i>=0)phSet(F,Math.min(i,F.ph.length-1));return}_drawSvg(F,P)};
-function phSet(F,i){if(F.cur===i)return;F.ph[F.cur].classList.remove('on');F.ph[i].classList.add('on');F.cur=i}
-loop=function(ts){if(ts-_lastT>32){_lastT=ts;active.forEach(F=>{if(F.ph){if(F.seq.length>1){const k=Math.floor((ts-F.t0)/1150)%F.seq.length;phSet(F,F.seq[k])}}else draw(F,poseAt(F.ex,ts-F.t0))})}requestAnimationFrame(loop)};
+draw=function(F,P){if(F.ph)return;_drawSvg(F,P)};
+/* tempo: index of the slow (eccentric) transition; the other is the fast one */
+const ECC1=['doorrow','tablerow','tablerow2','pulldown','superman','bridge','calf','crunch','hollow','towelcurl'];
+const ECC0=['pushup','incline','decline','diamond','pike','dips','squat','lunge','bulgarian','boxsquat','wallpush','kneelpush','pseudo'];
+function tempoEx(e){if(e._P.length!==2||!(ECC0.includes(e.id)||ECC1.includes(e.id)))return null;const ecc=ECC1.includes(e.id)?1:0;
+ const c=Object.assign({},e);c._dur=ecc===0?[2500,1000]:[1000,2500];c._hold=ecc===0?[500,300]:[300,500];c._cyc=c._dur[0]+c._dur[1]+c._hold[0]+c._hold[1];c._ecc=ecc;return c}
+function tempoFig(e,box,lab){const c=tempoEx(e)||e;const F=_buildFigDraw(c,box);F.ex=c;_drawSvg(F,c._P[0]);if(lab&&c._ecc!==undefined)F.tl=lab;return F}
+loop=function(ts){if(ts-_lastT>32){_lastT=ts;active.forEach(F=>{if(F.ph)return;const t=ts-F.t0;_drawSvg(F,poseAt(F.ex,t));
+ if(F.tl){const ex=F.ex;let x=t%ex._cyc,txt='·';for(let i=0;i<2;i++){if(x<ex._hold[i]){txt=i===ex._ecc?'Chuẩn bị':'Giữ 1 nhịp';break}x-=ex._hold[i];if(x<ex._dur[i]){txt=i===ex._ecc?'⏬ CHẬM · 2–3 giây':'⏫ DỨT KHOÁT · 1 giây';break}x-=ex._dur[i]}
+  if(F.tl.textContent!==txt){F.tl.textContent=txt;F.tl.className='tempo '+(txt.startsWith('⏬')?'ecc':txt.startsWith('⏫')?'con':'')}}})}requestAnimationFrame(loop)};
 
 const BYID={};EX.forEach(e=>{BYID[e.id]=e;prep(e)});
 
@@ -618,7 +627,7 @@ function freeItem(id){const e=BYID[id];let r=[8,12],u,per='';
 function startFree(ids){const items=ids.map(freeItem);if(!items.length)return;$('#sheet').classList.add('hide');$('#sheet').innerHTML='';startPlayer({t:'F',items})}
 function persistStore(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}}
 /* ===== MINI FIG (static) ===== */
-function miniFig(id,box){const e=BYID[id];if(!e)return;const F=buildFig(e,box);draw(F,e._P[e._P.length>1?1:0])}
+function miniFig(id,box){const e=BYID[id];if(!e)return;if(typeof usePhoto==='function'&&usePhoto(e)){box.innerHTML=`<img src="img/${PHOTOS[e.id][PHOTOS[e.id].length>1?1:0]}" alt="" style="width:100%;height:100%;object-fit:cover;display:block">`;return}const F=buildFig(e,box);draw(F,e._P[e._P.length>1?1:0])}
 let libIO=null;
 function liveFig(id,box){const e=BYID[id];const F=buildFig(e,box);draw(F,e._P[0]);const fig=box;fig._F=F;if(!RM){if(libIO)libIO.observe(fig);else active.add(F)}return F}
 
@@ -716,6 +725,7 @@ function tip(){const i=(new Date().getDate()+(ST.logs||[]).length)%TIPS.length;r
 function openEx(id,o){const e=BYID[id];const S=$('#sheet');S.classList.remove('hide');
  S.innerHTML=`<div class="in"><button class="x" id="sx">✕</button><div class="fig" id="sfig"></div><div class="body"><div class="h2">${esc(o&&o.nm||e.vn)}</div><div class="muted" style="margin-top:-6px;font-size:12.5px">${esc(e.en)}</div>
  <div>${e.g.map(x=>`<span class="pill hot">${G[x]}</span>`).join('')}</div>
+ ${usePhoto(e)?`<div><div class="lbl">Nhịp động tác</div><div class="tempo" id="stl"></div><div id="sdraw" style="aspect-ratio:200/122;border-radius:12px;overflow:hidden;border:1px solid var(--line)"></div></div>`:''}
  ${o&&o.note?`<div class="callout">${esc(o.note)}</div>`:''}
  <div><div class="lbl">Tác dụng</div>${esc(e.ben)}</div>
  <div><div class="lbl">Cách làm</div><ol>${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
@@ -724,7 +734,7 @@ function openEx(id,o){const e=BYID[id];const S=$('#sheet');S.classList.remove('h
  ${e.safe?`<div class="callout">⚠️ ${esc(e.safe)}</div>`:''}
  <button class="btn hot big" id="sgo">▶ Tập riêng bài này (3 hiệp)</button>
  <a class="btn ghost" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">Xem video mẫu (cần mạng)</a></div></div>`;
- const F=buildFig(e,$('#sfig'));draw(F,e._P[0]);if(!RM)active.add(F);
+ const F=usePhoto(e)?(buildFig(e,$('#sfig')),tempoFig(e,$('#sdraw'),$('#stl'))):tempoFig(e,$('#sfig'),null);if(!RM)active.add(F);
  const close=()=>{active.delete(F);S.classList.add('hide');S.innerHTML=''};$('#sx').onclick=close;$('#sgo').onclick=()=>{active.delete(F);startFree([id])};S.onclick=ev=>{if(ev.target===S)close()};
 }
 
@@ -829,7 +839,7 @@ function pFrame(title,prog,main,foot){const P=$('#player');P.innerHTML=`<div cla
  const tick=()=>{const e=$('#pt');if(e&&PL)e.textContent=mmss(Math.round((Date.now()-PL.t0)/1000))};tick();
 }
 let qc=0;function confirmQuit(){qc++;if(qc>=2){qc=0;return true}toast('Bấm ✕ lần nữa để thoát (buổi này không được lưu)');setTimeout(()=>qc=0,2500);return false}
-function showFig(id,box){if(PF)active.delete(PF);const e=BYID[id];PF=buildFig(e,box);draw(PF,e._P[0]);if(!RM)active.add(PF)}
+function showFig(id,box,lab){if(PF)active.delete(PF);const e=BYID[id];PF=tempoFig(e,box,lab);if(!RM)active.add(PF)}
 function totalSets(){return PL.s.circuit?PL.s.items.length*PL.s.cfg.n:PL.s.items.reduce((a,i)=>a+i.sets,0)}
 function doneSets(){if(PL.s.circuit)return PL.round*PL.s.items.length+PL.i;let n=0;for(let k=0;k<PL.i;k++)n+=PL.s.items[k].sets;return n+PL.set}
 function pRender(){clearInterval(TMR);const s=PL.s;const prog=Math.round(doneSets()/totalSets()*100);
@@ -844,7 +854,7 @@ function pRender(){clearInterval(TMR);const s=PL.s;const prog=Math.round(doneSet
  if(s.circuit)return cRender();
  const it=s.items[PL.i];
  if(PL.stage==='ex'){const isT=it.u==='s';const prev=PL.res[PL.i][PL.set-1];const def=prev??(lastBest(it)??it.r[0]);
-  pFrame(`${SESS[s.t].n}`,prog,`<div class="pl-fig" id="pf"></div>
+  pFrame(`${SESS[s.t].n}`,prog,`<div class="tempo" id="tl"></div><div class="pl-fig" id="pf"></div>${PHOTOS[it.ex]&&ST.art!=='draw'?'<div id="pph"></div>':''}
    <div><div class="pl-sub">${it.kind==='L'?`${LAD[it.br].ic} ${LAD[it.br].n} · Bậc ${it.lvl}`:'Phụ trợ'} · Bài ${PL.i+1}/${s.items.length}</div><div class="pl-name">${esc(it.nm)}</div></div>
    <div class="setdots">${Array.from({length:it.sets},(_,k)=>`<i class="${k<PL.set?'done':k===PL.set?'cur':''}"></i>`).join('')}</div>
    <div class="target"><span>Hiệp ${PL.set+1}/${it.sets} · mục tiêu</span><b>${it.r[0]}–${it.r[1]}</b><span>${unitTxt(it)}${it.per}</span></div>
@@ -853,7 +863,7 @@ function pRender(){clearInterval(TMR);const s=PL.s;const prog=Math.round(doneSet
    ${it.note?`<div class="callout">${esc(it.note)}</div>`:''}
    <details class="cues"><summary>Cách làm</summary><ol>${BYID[it.ex].steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`,
    `<button class="btn ghost" id="skip">Bỏ bài</button><button class="btn hot" id="ok">✓ Xong hiệp</button>`);
-  showFig(it.ex,$('#pf'));
+  showFig(it.ex,$('#pf'),$('#tl'));if($('#pph'))photoStrip(BYID[it.ex],$('#pph'),'strip');
   let v=+def;const rv=$('#rv');const step=isT?5:1;
   $('#mn').onclick=()=>{v=Math.max(0,v-step);rv.textContent=v};$('#pl').onclick=()=>{v+=step;rv.textContent=v};
   if(isT){let run=false,st0=0;$('#hold').onclick=()=>{unlock();if(!run){run=true;st0=Date.now();$('#hold').textContent='■ Dừng';beep(660,90);TMR=setInterval(()=>{const el=Math.floor((Date.now()-st0)/1000);$('#hc').textContent=mmss(el);v=el;rv.textContent=v;if(el===it.r[1]){beep(988,250,2)}},250)}else{run=false;clearInterval(TMR);$('#hold').textContent='▶ Giữ lại'}}}
