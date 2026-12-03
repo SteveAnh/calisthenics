@@ -182,7 +182,7 @@ textarea{min-height:110px;font:12px ui-monospace,monospace}
 .hist li b{font-family:Oswald;min-width:28px;color:var(--khaki)}
 .spark{width:100%;height:60px;display:block}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + var(--sb));background:var(--sand);color:#151a10;font-weight:800;padding:10px 16px;border-radius:12px;z-index:99;box-shadow:0 6px 20px rgba(0,0,0,.4)}
-.phrow{display:flex;gap:3px;width:100%;height:100%;background:#3d3f38}.phrow .pc{flex:1;position:relative;background:#45473f;min-width:0}.phrow .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.phrow .pn{position:absolute;left:4px;top:4px;font:700 11px Oswald;letter-spacing:.04em;background:rgba(14,18,11,.78);color:#efe6c8;padding:2px 6px;border-radius:5px}.phrow.strip{height:118px;border-radius:12px;overflow:hidden}
+.phrow{display:flex;gap:3px;width:100%;height:100%;background:#3d3f38}.phrow .pc{flex:1;position:relative;background:#45473f;min-width:0}.phrow .pc img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}.phrow .pn{position:absolute;left:4px;top:4px;font:700 11px Oswald;letter-spacing:.04em;background:rgba(14,18,11,.78);color:#efe6c8;padding:2px 6px;border-radius:5px}.phrow.strip{height:118px;border-radius:12px;overflow:hidden}.vbox{position:relative;width:100%;height:100%;background:#16170f;display:flex;align-items:center;justify-content:center;overflow:hidden}.vbox img{width:100%;height:100%;object-fit:contain;display:block}.vbox .vtag{position:absolute;left:8px;top:8px;font:700 10.5px Oswald;letter-spacing:.08em;background:#c9a227;color:#1a1a12;padding:2px 7px;border-radius:5px}.vbox .vcr{position:absolute;right:8px;bottom:6px;font-size:10px;color:#fff;opacity:.75;text-shadow:0 1px 2px #000}.vstrip{height:190px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
 .tempo{text-align:center;font:700 15px Oswald;letter-spacing:.08em;color:var(--muted);min-height:22px}.tempo.ecc{color:#7fc4ff}.tempo.con{color:var(--hot)}
 .phs{position:relative;width:100%;height:100%;background:#45473f;overflow:hidden}.phs img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity .35s}.phs img.on{opacity:1}
 .hlm{animation:hlp 1.6s ease-in-out infinite}@keyframes hlp{0%,100%{opacity:.45}50%{opacity:.9}}
@@ -526,6 +526,10 @@ function loop(ts){if(ts-_lastT>32){_lastT=ts;active.forEach(F=>draw(F,poseAt(F.e
 /* ===== PHOTO FRAMES (Gemini) ===== */
 const PHOTOS={"pushup": ["pushup-A.webp", "pushup-B.webp"], "squat": ["squat-A.webp", "squat-B.webp"], "doorrow": ["doorrow-A.webp", "doorrow-B.webp"], "plank": ["plank-A.webp"], "dips": ["dips-A.webp", "dips-B.webp"], "bridge": ["bridge-A.webp", "bridge-B.webp"], "stepjack": ["stepjack-A.webp", "stepjack-B.webp"], "march": ["march-A.webp", "march-B.webp"], "burpee": ["burpee-A.webp", "burpee-B.webp", "burpee-C.webp"], "calf": ["calf-A.webp", "calf-B.webp"], "superman": ["superman-A.webp", "superman-B.webp"], "pulldown": ["pulldown-A.webp", "pulldown-B.webp"], "towelcurl": ["towelcurl-A.webp", "towelcurl-B.webp"], "flutter": ["flutter-A.webp", "flutter-B.webp"], "crunch": ["crunch-A.webp", "crunch-B.webp"], "shouldertap": ["shouldertap-A.webp", "shouldertap-B.webp"], "incline": ["incline-A.webp", "incline-B.webp"], "kneelpush": ["kneelpush-A.webp", "kneelpush-B.webp"], "diamond": ["diamond-A.webp", "diamond-B.webp"], "lunge": ["lunge-A.webp", "lunge-B.webp"], "bulgarian": ["bulgarian-A.webp", "bulgarian-B.webp"], "wallsit": ["wallsit-A.webp", "wallsit-B.webp"], "inchworm": ["inchworm-A.webp", "inchworm-B.webp", "inchworm-C.webp"], "rocking": ["rocking-A.webp", "rocking-B.webp", "rocking-C.webp"], "wallpush": ["wallpush-A.webp", "wallpush-B.webp"], "decline": ["decline-A.webp", "decline-B.webp"], "boxsquat": ["boxsquat-A.webp", "boxsquat-B.webp"], "kneeplank": ["kneeplank-A.webp"], "pike": ["pike-A.webp", "pike-B.webp"], "mountain": ["mountain-A.webp", "mountain-B.webp"], "hollow": ["hollow-A.webp", "hollow-B.webp"], "pseudo": ["pseudo-A.webp", "pseudo-B.webp"]};
 const _buildFigDraw=buildFig;
+/* ===== VIDEO MẪU (cắt từ clip anh lưu) ===== */
+const VIDEOS={pushup:{f:'vid-pushup.webp',c:'Clip: Tom Fielding'},shouldertap:{f:'vid-shouldertap.webp',c:'Clip: Sportif Fi'},incline:{f:'vid-incline.webp',c:'Clip: Sportif Fi'}};
+function useVid(e){return (ST&&ST.art!=='draw')&&VIDEOS[e.id]}
+function vidBox(e,box){const v=VIDEOS[e.id];box.innerHTML=`<div class="vbox"><img src="vid/${v.f}" alt="${esc(e.vn)} – video mẫu" decoding="async"><span class="vtag">▶ VIDEO MẪU</span><span class="vcr">${esc(v.c)}</span></div>`}
 function usePhoto(e){return (ST&&ST.art!=='draw')&&PHOTOS[e.id]}
 const FRL=['① Bắt đầu','② Kết thúc','③'];
 function photoStrip(e,box,cls){const fr=PHOTOS[e.id];const d=document.createElement('div');d.className='phrow '+(cls||'');
@@ -725,7 +729,8 @@ function tip(){const i=(new Date().getDate()+(ST.logs||[]).length)%TIPS.length;r
 function openEx(id,o){const e=BYID[id];const S=$('#sheet');S.classList.remove('hide');
  S.innerHTML=`<div class="in"><button class="x" id="sx">✕</button><div class="fig" id="sfig"></div><div class="body"><div class="h2">${esc(o&&o.nm||e.vn)}</div><div class="muted" style="margin-top:-6px;font-size:12.5px">${esc(e.en)}</div>
  <div>${e.g.map(x=>`<span class="pill hot">${G[x]}</span>`).join('')}</div>
- ${usePhoto(e)?`<div><div class="lbl">Nhịp động tác</div><div class="tempo" id="stl"></div><div id="sdraw" style="aspect-ratio:200/122;border-radius:12px;overflow:hidden;border:1px solid var(--line)"></div></div>`:''}
+ ${useVid(e)&&PHOTOS[e.id]?`<div><div class="lbl">Tư thế chuẩn</div><div id="sph"></div></div>`:''}
+ ${(usePhoto(e)||useVid(e))?`<div><div class="lbl">Nhịp động tác</div><div class="tempo" id="stl"></div><div id="sdraw" style="aspect-ratio:200/122;border-radius:12px;overflow:hidden;border:1px solid var(--line)"></div></div>`:''}
  ${o&&o.note?`<div class="callout">${esc(o.note)}</div>`:''}
  <div><div class="lbl">Tác dụng</div>${esc(e.ben)}</div>
  <div><div class="lbl">Cách làm</div><ol>${e.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
@@ -734,7 +739,8 @@ function openEx(id,o){const e=BYID[id];const S=$('#sheet');S.classList.remove('h
  ${e.safe?`<div class="callout">⚠️ ${esc(e.safe)}</div>`:''}
  <button class="btn hot big" id="sgo">▶ Tập riêng bài này (3 hiệp)</button>
  <a class="btn ghost" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(e.q)}">Xem video mẫu (cần mạng)</a></div></div>`;
- const F=usePhoto(e)?(buildFig(e,$('#sfig')),tempoFig(e,$('#sdraw'),$('#stl'))):tempoFig(e,$('#sfig'),null);if(!RM)active.add(F);
+ const hasV=useVid(e);if(hasV){vidBox(e,$('#sfig'));if($('#sph'))photoStrip(e,$('#sph'),'strip')}
+ const F=(hasV||usePhoto(e))?(hasV||buildFig(e,$('#sfig')),tempoFig(e,$('#sdraw'),$('#stl'))):tempoFig(e,$('#sfig'),null);if(!RM)active.add(F);
  const close=()=>{active.delete(F);S.classList.add('hide');S.innerHTML=''};$('#sx').onclick=close;$('#sgo').onclick=()=>{active.delete(F);startFree([id])};S.onclick=ev=>{if(ev.target===S)close()};
 }
 
@@ -758,7 +764,7 @@ function vLib(){const V=$('#view');active.clear();
  const list=EX.filter(e=>(LG==='all'||e.g.includes(LG))&&norm(LQ).trim().split(/\s+/).filter(Boolean).every(w=>norm([e.vn,e.en,e.g.map(x=>G[x]).join(' ')].join(' ')).includes(w)));
  $('#lc').textContent=list.length+' bài';
  const order=[...SEL];
- list.forEach(e=>{const b=document.createElement('button');b.className='tile';const k=order.indexOf(e.id);b.innerHTML=`<div class="fig" style="position:relative"></div><div class="t">${esc(e.vn)}<small>${'★'.repeat(e.lv)} · ${e.g.map(x=>G[x]).slice(0,2).join(', ')}</small></div>`;if(k>=0){b.style.borderColor='var(--gold)';b.style.boxShadow='0 0 0 2px var(--gold)'}grid.appendChild(b);liveFig(e.id,b.querySelector('.fig'));if(k>=0){const bd=document.createElement('span');bd.textContent=k+1;bd.style.cssText='position:absolute;right:6px;top:6px;z-index:2;background:var(--gold);color:#1d1505;font:700 14px Oswald;width:26px;height:26px;border-radius:50%;display:grid;place-items:center';b.querySelector('.fig').appendChild(bd)}
+ list.forEach(e=>{const b=document.createElement('button');b.className='tile';const k=order.indexOf(e.id);b.innerHTML=`<div class="fig" style="position:relative"></div><div class="t">${esc(e.vn)}<small>${'★'.repeat(e.lv)} · ${e.g.map(x=>G[x]).slice(0,2).join(', ')}</small></div>`;if(k>=0){b.style.borderColor='var(--gold)';b.style.boxShadow='0 0 0 2px var(--gold)'}grid.appendChild(b);liveFig(e.id,b.querySelector('.fig'));if(VIDEOS[e.id]&&ST.art!=='draw'){const vb=document.createElement('span');vb.textContent='▶ VIDEO';vb.style.cssText='position:absolute;left:6px;bottom:6px;z-index:2;background:#c9a227;color:#1a1a12;font:700 10px Oswald;letter-spacing:.06em;padding:2px 6px;border-radius:5px';b.querySelector('.fig').appendChild(vb)}if(k>=0){const bd=document.createElement('span');bd.textContent=k+1;bd.style.cssText='position:absolute;right:6px;top:6px;z-index:2;background:var(--gold);color:#1d1505;font:700 14px Oswald;width:26px;height:26px;border-radius:50%;display:grid;place-items:center';b.querySelector('.fig').appendChild(bd)}
   b.onclick=()=>{if(SELMODE){if(SEL.has(e.id))SEL.delete(e.id);else SEL.add(e.id);vLib()}else openEx(e.id)}});
  if(SEL.size){const bar=document.createElement('div');bar.style.cssText='position:fixed;left:0;right:0;bottom:calc(70px + var(--sb));z-index:45;padding:8px 14px;display:flex;gap:8px;max-width:720px;margin:0 auto';bar.innerHTML=`<button class="btn hot" style="flex:1" id="selgo">▶ Tập ${SEL.size} bài đã chọn</button><button class="btn ghost" style="background:var(--bg2)" id="selclr">Bỏ chọn</button>`;V.appendChild(bar);$('#selgo').onclick=()=>{const ids=[...SEL];SEL.clear();SELMODE=false;startFree(ids)};$('#selclr').onclick=()=>{SEL.clear();vLib()}}
  $('#selmode').onclick=()=>{SELMODE=!SELMODE;if(!SELMODE)SEL.clear();vLib()};
@@ -854,7 +860,7 @@ function pRender(){clearInterval(TMR);const s=PL.s;const prog=Math.round(doneSet
  if(s.circuit)return cRender();
  const it=s.items[PL.i];
  if(PL.stage==='ex'){const isT=it.u==='s';const prev=PL.res[PL.i][PL.set-1];const def=prev??(lastBest(it)??it.r[0]);
-  pFrame(`${SESS[s.t].n}`,prog,`<div class="tempo" id="tl"></div><div class="pl-fig" id="pf"></div>${PHOTOS[it.ex]&&ST.art!=='draw'?'<div id="pph"></div>':''}
+  pFrame(`${SESS[s.t].n}`,prog,`<div class="tempo" id="tl"></div><div class="pl-fig" id="pf"></div>${VIDEOS[it.ex]&&ST.art!=='draw'?'<div id="pph" class="vstrip"></div>':PHOTOS[it.ex]&&ST.art!=='draw'?'<div id="pph"></div>':''}
    <div><div class="pl-sub">${it.kind==='L'?`${LAD[it.br].ic} ${LAD[it.br].n} · Bậc ${it.lvl}`:'Phụ trợ'} · Bài ${PL.i+1}/${s.items.length}</div><div class="pl-name">${esc(it.nm)}</div></div>
    <div class="setdots">${Array.from({length:it.sets},(_,k)=>`<i class="${k<PL.set?'done':k===PL.set?'cur':''}"></i>`).join('')}</div>
    <div class="target"><span>Hiệp ${PL.set+1}/${it.sets} · mục tiêu</span><b>${it.r[0]}–${it.r[1]}</b><span>${unitTxt(it)}${it.per}</span></div>
@@ -863,7 +869,7 @@ function pRender(){clearInterval(TMR);const s=PL.s;const prog=Math.round(doneSet
    ${it.note?`<div class="callout">${esc(it.note)}</div>`:''}
    <details class="cues"><summary>Cách làm</summary><ol>${BYID[it.ex].steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></details>`,
    `<button class="btn ghost" id="skip">Bỏ bài</button><button class="btn hot" id="ok">✓ Xong hiệp</button>`);
-  showFig(it.ex,$('#pf'),$('#tl'));if($('#pph'))photoStrip(BYID[it.ex],$('#pph'),'strip');
+  showFig(it.ex,$('#pf'),$('#tl'));if($('#pph')){if(VIDEOS[it.ex])vidBox(BYID[it.ex],$('#pph'));else photoStrip(BYID[it.ex],$('#pph'),'strip')}
   let v=+def;const rv=$('#rv');const step=isT?5:1;
   $('#mn').onclick=()=>{v=Math.max(0,v-step);rv.textContent=v};$('#pl').onclick=()=>{v+=step;rv.textContent=v};
   if(isT){let run=false,st0=0;$('#hold').onclick=()=>{unlock();if(!run){run=true;st0=Date.now();$('#hold').textContent='■ Dừng';beep(660,90);TMR=setInterval(()=>{const el=Math.floor((Date.now()-st0)/1000);$('#hc').textContent=mmss(el);v=el;rv.textContent=v;if(el===it.r[1]){beep(988,250,2)}},250)}else{run=false;clearInterval(TMR);$('#hold').textContent='▶ Giữ lại'}}}
